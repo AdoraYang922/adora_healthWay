@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>健身・健康・健心 資訊百寶箱</title>
+    <!-- Noto Sans TC 字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        oatmeal: '#FAF7F2',
+                        sand: '#EAE3D6',
+                        forest: {
+                            DEFAULT: '#2E5A4C',
+                            light: '#3E7261',
+                            dark: '#214237',
+                            soft: '#E6EFEA',
+                        },
+                        almond: {
+                            DEFAULT: '#D98254',
+                            dark: '#B86439',
+                            soft: '#FBF0E8',
+                        },
+                        ink: '#2C3330',
+                        muted: '#6E7572',
+                    },
+                    boxShadow: {
+                        soft: '0 4px 20px -2px rgba(46, 90, 76, 0.06), 0 2px 6px -1px rgba(46, 90, 76, 0.04)',
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #2C3330;
+            font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* 自訂捲軸美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6CEC0;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #BFB5A4;
+        }
+        /* 卡片展開微動畫 */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 頂部頁首與導覽列 -->
+    <header class="sticky top-0 z-30 bg-oatmeal/95 backdrop-blur-md border-b border-sand/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+                <!-- 品牌標題與更新時間徽章 -->
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-forest text-white flex items-center justify-center shadow-sm shrink-0 text-xl">
+                        🌿
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-forest tracking-tight">健身・健康・健心 資訊百寶箱</h1>
+                        <p class="text-xs sm:text-sm text-muted mt-0.5 flex flex-wrap items-center gap-1.5">
+                            <span>📅 每週固定更新時間：每週一、每週五 09:00（台灣時間）</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 導覽分頁切換 -->
+                <nav class="flex items-center bg-sand/60 p-1 rounded-2xl self-stretch lg:self-auto" aria-label="主要導覽">
+                    <button
+                        id="exploreTabBtn"
+                        type="button"
+                        class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-white text-forest shadow-sm transition cursor-pointer"
+                    >
+                        <span>🧭</span>
+                        <span>探索百寶箱</span>
+                    </button>
+                    <button
+                        id="personalTabBtn"
+                        type="button"
+                        class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-muted hover:text-forest transition whitespace-nowrap cursor-pointer"
+                    >
+                        <span>💪</span>
+                        <span>找到更強壯的自己</span>
+                        <span id="personalTotalBadge" class="ml-0.5 px-1.5 py-0.5 rounded-full bg-almond text-white text-[10px] font-bold leading-none">0</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 分頁一：探索百寶箱 -->
+    <main id="exploreView" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- 篩選與搜尋卡片 -->
+        <section class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 md:p-6 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="text-lg font-bold text-forest">實證影音與醫學期刊指南</h2>
+                    <p class="text-xs sm:text-sm text-muted mt-0.5">彙整可信度高之 YouTube 頻道（含越功能、PEETA 葛格）與國際權威指引</p>
+                </div>
+                <div class="text-xs font-medium text-muted shrink-0">
+                    共篩選出 <span id="resultCount" class="font-bold text-forest text-sm">0</span> 筆內容
+                </div>
+            </div>
+
+            <!-- 即時搜尋列 -->
+            <div class="relative mb-4">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-sm">🔍</span>
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="搜尋關鍵字（例如：越功能、PEETA、蛋白質、肌少症、睡覺、正念...）"
+                    class="w-full h-11 box-border pl-10 pr-20 rounded-xl bg-oatmeal border border-sand text-sm text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition"
+                />
+                <button
+                    id="clearSearchBtn"
+                    type="button"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-white border border-sand text-xs font-medium text-muted hover:text-ink transition cursor-pointer"
+                >
+                    清除
+                </button>
+            </div>
+
+            <!-- 主題與年齡層篩選 -->
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-muted mr-1">主題：</span>
+                    <div id="topicFilters" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-muted mr-1">族群：</span>
+                    <div id="ageFilters" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 內容卡片網格 -->
+        <section>
+            <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+            <div id="emptyState" class="hidden bg-white rounded-2xl border border-stone-200/80 shadow-sm p-10 text-center">
+                <div class="text-4xl mb-2">🔎</div>
+                <h3 class="text-base font-bold text-ink mb-1">找不到符合條件的內容</h3>
+                <p class="text-sm text-muted mb-4">試著更換關鍵字，或重設主題與年齡層篩選條件。</p>
+                <button
+                    id="resetFiltersBtn"
+                    type="button"
+                    class="px-4 py-2 rounded-xl bg-forest hover:bg-forest-light text-white text-sm font-semibold transition cursor-pointer"
+                >
+                    重設所有篩選
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 分頁二：找到更強壯的自己（個人化頁面） -->
+    <main id="personalView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- 個人化主視覺與四欄統計總覽 -->
+        <section class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 md:p-6 overflow-hidden mb-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-forest-soft text-forest text-[11px] font-semibold mb-1.5">
+                        💪 個人成長專屬空間
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-forest">找到更強壯的自己</h2>
+                    <p class="text-xs sm:text-sm text-muted mt-0.5">
+                        紀錄每一天的汗水、體態變化與行動承諾，所有資料皆安全儲存於您的瀏覽器本機中。
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 shrink-0">
+                    <div class="bg-almond-soft/70 border border-almond/30 rounded-xl px-4 py-3 text-center col-span-2 sm:col-span-1 flex flex-col items-center justify-center">
+                        <div id="statStreakCount" class="text-xl font-bold text-almond-dark">0 天</div>
+                        <div class="text-xs text-almond-dark/80 mt-0.5 font-medium">🔥 連續打卡</div>
+                    </div>
+                    <div class="bg-oatmeal border border-sand rounded-xl px-4 py-3 text-center flex flex-col items-center justify-center">
+                        <div id="statStepsCount" class="text-xl font-bold text-forest">0</div>
+                        <div class="text-xs text-muted mt-0.5">待辦行動</div>
+                    </div>
+                    <div class="bg-oatmeal border border-sand rounded-xl px-4 py-3 text-center flex flex-col items-center justify-center">
+                        <div id="statPhysiqueCount" class="text-xl font-bold text-emerald-700">0</div>
+                        <div class="text-xs text-muted mt-0.5">體態紀錄</div>
+                    </div>
+                    <div class="bg-oatmeal border border-sand rounded-xl px-4 py-3 text-center flex flex-col items-center justify-center">
+                        <div id="statNotesCount" class="text-xl font-bold text-almond">0</div>
+                        <div class="text-xs text-muted mt-0.5">個人筆記</div>
+                    </div>
+                    <div class="bg-oatmeal border border-sand rounded-xl px-4 py-3 text-center flex flex-col items-center justify-center">
+                        <div id="statFavsCount" class="text-xl font-bold text-ink">0</div>
+                        <div class="text-xs text-muted mt-0.5">收藏文章</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新增區塊：每日運動打卡 & 堅持天數（重新整齊對齊排版） -->
+        <section class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 md:p-6 overflow-hidden mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-stone-200/70">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-forest flex items-center gap-2">
+                        <span>🔥</span>
+                        每日運動打卡 &amp; 堅持天數
+                    </h3>
+                    <p class="text-xs sm:text-sm text-muted mt-0.5">
+                        每天花一點時間動起來，累積屬於自己的運動連續紀錄，看見堅持的力量。
+                    </p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-almond-soft text-almond-dark text-[11px] font-semibold self-start sm:self-auto shrink-0">
+                    自動儲存於本機裝置
+                </span>
+            </div>
+
+            <!-- 連續堅持天數激勵橫幅 + 整齊三等份數據卡 -->
+            <div id="streakBanner" class="mb-5 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-forest to-forest-light text-white shadow-sm">
+                <div class="mb-4 text-center sm:text-left">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold mb-1.5" id="streakStatusBadge">
+                        準備好開始今天的訓練了嗎？
+                    </div>
+                    <p id="streakSubtext" class="text-xs sm:text-sm text-white/90">
+                        完成第一次打卡，點燃你的連續運動紀錄！
+                    </p>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-white/15 backdrop-blur-sm rounded-xl p-3 flex flex-col items-center justify-center text-center">
+                        <div id="streakHeadline" class="text-lg sm:text-2xl font-bold leading-tight">0 天</div>
+                        <div class="text-[11px] text-white/85 mt-1">🔥 連續堅持天數</div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm rounded-xl p-3 flex flex-col items-center justify-center text-center">
+                        <div id="checkinTotalDays" class="text-lg sm:text-2xl font-bold leading-tight">0 天</div>
+                        <div class="text-[11px] text-white/85 mt-1">累計打卡天數</div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm rounded-xl p-3 flex flex-col items-center justify-center text-center">
+                        <div id="checkinWeekMinutes" class="text-lg sm:text-2xl font-bold leading-tight">0 分</div>
+                        <div class="text-[11px] text-white/85 mt-1">本週運動分鐘</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速打卡表單（嚴格 grid 對齊 + 統一 h-10 控制項高度） -->
+            <form id="workoutCheckinForm" class="bg-oatmeal/70 rounded-xl p-4 border border-stone-200/80 mb-5 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+                    <!-- 運動項目 -->
+                    <div class="lg:col-span-3">
+                        <label for="checkinTypeSelect" class="block text-xs font-medium text-stone-600 mb-1">運動項目</label>
+                        <select
+                            id="checkinTypeSelect"
+                            class="h-10 w-full box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+                        >
+                            <option value="重訓">🏋️ 重訓</option>
+                            <option value="皮拉提斯">🧘‍♀️ 皮拉提斯</option>
+                            <option value="慢跑">🏃 慢跑</option>
+                            <option value="快走 / 散步">🚶 快走 / 散步</option>
+                            <option value="游泳">🏊 游泳</option>
+                            <option value="瑜伽">🧘 瑜伽</option>
+                            <option value="伸展放鬆">🤸 伸展放鬆</option>
+                            <option value="居家徒手">💪 居家徒手</option>
+                            <option value="其他">✨ 其他（自訂輸入）</option>
+                        </select>
+                    </div>
+
+                    <!-- 運動時間 -->
+                    <div class="lg:col-span-2">
+                        <label for="checkinDurationInput" class="block text-xs font-medium text-stone-600 mb-1">運動時間（分鐘）</label>
+                        <input
+                            id="checkinDurationInput"
+                            type="number"
+                            min="1"
+                            max="600"
+                            step="1"
+                            value="30"
+                            required
+                            class="h-10 w-full box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink font-semibold focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+                        />
+                    </div>
+
+                    <!-- 打卡日期 -->
+                    <div class="lg:col-span-3">
+                        <label for="checkinDateInput" class="block text-xs font-medium text-stone-600 mb-1">打卡日期</label>
+                        <input
+                            id="checkinDateInput"
+                            type="date"
+                            required
+                            class="h-10 w-full box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+                        />
+                    </div>
+
+                    <!-- 心得備註（選填） -->
+                    <div class="lg:col-span-2">
+                        <label for="checkinNoteInput" class="block text-xs font-medium text-stone-600 mb-1">訓練感受（選填）</label>
+                        <input
+                            id="checkinNoteInput"
+                            type="text"
+                            placeholder="例如：練背＋核心"
+                            class="h-10 w-full box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+                        />
+                    </div>
+
+                    <!-- 送出按鈕 -->
+                    <div class="sm:col-span-2 lg:col-span-2">
+                        <button
+                            id="checkinSubmitBtn"
+                            type="submit"
+                            class="h-10 w-full box-border px-4 rounded-xl bg-almond hover:bg-almond-dark text-white text-sm font-semibold transition shadow-sm cursor-pointer whitespace-nowrap"
+                        >
+                            完成今日打卡
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 獨立子列：快速選擇運動時間（不影響上方 grid 對齊） -->
+                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span class="text-xs font-medium text-stone-600 mr-1">快速設定時間：</span>
+                    <div class="flex flex-wrap gap-1.5" id="durationQuickBtns">
+                        <button type="button" data-min="15" class="duration-chip px-3 py-1 rounded-lg text-xs font-semibold bg-white border border-sand text-muted hover:text-forest hover:border-forest transition cursor-pointer">15 分鐘</button>
+                        <button type="button" data-min="30" class="duration-chip px-3 py-1 rounded-lg text-xs font-semibold bg-forest text-white border border-forest transition cursor-pointer">30 分鐘</button>
+                        <button type="button" data-min="45" class="duration-chip px-3 py-1 rounded-lg text-xs font-semibold bg-white border border-sand text-muted hover:text-forest hover:border-forest transition cursor-pointer">45 分鐘</button>
+                        <button type="button" data-min="60" class="duration-chip px-3 py-1 rounded-lg text-xs font-semibold bg-white border border-sand text-muted hover:text-forest hover:border-forest transition cursor-pointer">60 分鐘</button>
+                    </div>
+                </div>
+
+                <!-- 獨立全寬子列：選擇「其他」時展開 -->
+                <div id="checkinCustomTypeRow" class="hidden pt-1">
+                    <label for="checkinCustomTypeInput" class="block text-xs font-medium text-stone-600 mb-1">自訂運動項目名稱</label>
+                    <input
+                        id="checkinCustomTypeInput"
+                        type="text"
+                        placeholder="請輸入運動名稱（例如：羽球、飛輪、攀岩）"
+                        class="h-10 w-full box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+                    />
+                </div>
+            </form>
+
+            <!-- 近期運動打卡紀錄 -->
+            <div>
+                <div class="flex items-center justify-between mb-2.5">
+                    <h4 class="text-sm font-bold text-ink">📋 近期打卡紀錄</h4>
+                    <span id="checkinHistoryCount" class="text-xs text-muted">共 0 筆</span>
+                </div>
+                <div id="checkinHistoryList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+            </div>
+        </section>
+
+        <!-- 區塊一：每週體態紀錄與進步對比（重新整齊對齊排版） -->
+        <section class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 md:p-6 overflow-hidden mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-200/70">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-forest flex items-center gap-2">
+                        <span>📸</span>
+                        體態照收藏相簿與進步紀錄
+                    </h3>
+                    <p class="text-xs sm:text-sm text-muted mt-0.5">
+                        快速上傳每週體態照（前端自動壓縮保存），直接於相簿瀏覽、排序並點擊放大檢視。
+                    </p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-oatmeal border border-sand text-[11px] font-medium text-muted self-start sm:self-auto shrink-0">
+                    🔒 隱私保護：僅存於本機
+                </span>
+            </div>
+
+            <!-- 精簡緊湊版橫向上傳區 -->
+            <form id="physiqueForm" class="bg-oatmeal/70 rounded-xl p-4 border border-stone-200/80 mb-5">
+                <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
+                    <!-- 左側：固定正方形預覽 / 上傳觸發框 -->
+                    <label
+                        for="physiquePhotoInput"
+                        id="physiqueDropZone"
+                        class="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-xl border-2 border-dashed border-stone-300 bg-white hover:bg-forest-soft/40 hover:border-forest/50 mx-auto sm:mx-0 flex flex-col items-center justify-center overflow-hidden cursor-pointer transition group"
+                        title="點擊選擇照片或拖放至此"
+                    >
+                        <img id="physiquePreviewImg" src="" alt="體態照預覽" class="hidden w-full h-full object-cover" />
+                        <div id="physiqueUploadPlaceholder" class="flex flex-col items-center justify-center gap-1 text-center p-2">
+                            <span class="text-2xl group-hover:scale-110 transition">📷</span>
+                            <span class="text-[11px] font-semibold text-forest leading-tight">選擇 / 拍照</span>
+                        </div>
+                        <input type="file" id="physiquePhotoInput" accept="image/*" class="sr-only" />
+                    </label>
+
+                    <!-- 右側：整齊對齊的三欄輸入 + 第二列心得與按鈕 -->
+                    <div class="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                        <div>
+                            <label for="physiqueWeekInput" class="block text-xs font-medium text-stone-600 mb-1">週次 / 標籤</label>
+                            <input
+                                id="physiqueWeekInput"
+                                type="text"
+                                placeholder="例如：第 1 週"
+                                required
+                                class="h-10 w-full box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition"
+                            />
+                        </div>
+                        <div>
+                            <label for="physiqueDateInput" class="block text-xs font-medium text-stone-600 mb-1">日期</label>
+                            <input
+                                id="physiqueDateInput"
+                                type="date"
+                                required
+                                class="h-10 w-full box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition"
+                            />
+                        </div>
+                        <div>
+                            <label for="physiqueWeightInput" class="block text-xs font-medium text-stone-600 mb-1">體重 (kg)</label>
+                            <input
+                                id="physiqueWeightInput"
+                                type="number"
+                                step="0.1"
+                                min="20"
+                                max="300"
+                                placeholder="選填"
+                                class="h-10 w-full box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition"
+                            />
+                        </div>
+                        <div class="sm:col-span-3 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                            <input
+                                id="physiqueNoteInput"
+                                type="text"
+                                placeholder="簡短心得 / 備註（選填，例如：本週核心穩定度提升）"
+                                class="h-10 w-full flex-1 box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition"
+                            />
+                            <button
+                                type="submit"
+                                class="h-10 px-5 rounded-xl bg-forest hover:bg-forest-light text-white text-sm font-semibold transition shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
+                            >
+                                上傳並加入相簿
+                            </button>
+                        </div>
+                        <div class="sm:col-span-3 -mt-1">
+                            <span id="physiqueCompressHint" class="text-[11px] text-muted">前端自動壓縮 JPEG（寬 800px，品質 0.7）</span>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- 體態照收藏相簿（標題列含 4 種即時排序） -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3.5">
+                <div class="flex items-center gap-2">
+                    <h4 class="text-sm sm:text-base font-bold text-ink">🖼️ 我的體態照收藏相簿</h4>
+                    <span id="albumPhotoCount" class="px-2 py-0.5 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">0 張</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label for="physiqueSortSelect" class="text-xs font-medium text-muted shrink-0">排序方式：</label>
+                    <select
+                        id="physiqueSortSelect"
+                        class="text-xs font-semibold bg-oatmeal border border-sand rounded-xl px-3 py-1.5 text-forest focus:outline-none focus:ring-2 focus:ring-forest/30 cursor-pointer"
+                    >
+                        <option value="date_desc">上傳時間（新 → 舊）</option>
+                        <option value="date_asc">上傳時間（舊 → 新）</option>
+                        <option value="weight_asc">體重（低 → 高）</option>
+                        <option value="weight_desc">體重（高 → 低）</option>
+                    </select>
+                </div>
+            </div>
+            <div id="physiqueGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-6"></div>
+
+            <!-- Before / After 並排對比模式（>= 2 張時自動顯示） -->
+            <div id="compareSection" class="hidden p-4 sm:p-5 rounded-2xl bg-forest-soft/60 border border-forest/15">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h4 class="text-sm sm:text-base font-bold text-forest flex items-center gap-1.5">
+                        <span>✨</span>
+                        Before / After 並排對比模式
+                    </h4>
+                    <div id="compareWeightDiffBadge" class="hidden inline-flex items-center px-3 py-1 rounded-full bg-white text-forest text-xs font-bold border border-forest/15 shadow-sm"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-3 border border-sand shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="text-xs font-bold text-muted uppercase">BEFORE（起始紀錄）</span>
+                            <select id="compareBeforeSelect" class="text-xs bg-oatmeal border border-sand rounded-lg px-2 py-1 text-ink max-w-[180px] focus:outline-none"></select>
+                        </div>
+                        <div id="compareBeforeImgBox" class="aspect-[3/4] rounded-xl overflow-hidden bg-oatmeal"></div>
+                        <div id="compareBeforeMeta" class="mt-2.5 text-xs text-muted font-medium"></div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3 border border-sand shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="text-xs font-bold text-almond-dark uppercase">AFTER（目前紀錄）</span>
+                            <select id="compareAfterSelect" class="text-xs bg-oatmeal border border-sand rounded-lg px-2 py-1 text-ink max-w-[180px] focus:outline-none"></select>
+                        </div>
+                        <div id="compareAfterImgBox" class="aspect-[3/4] rounded-xl overflow-hidden bg-oatmeal"></div>
+                        <div id="compareAfterMeta" class="mt-2.5 text-xs text-muted font-medium"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊 1.5：體重變化趨勢折線圖 -->
+        <section class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 md:p-6 overflow-hidden mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-200/70">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-forest flex items-center gap-2">
+                        <span>📈</span>
+                        體重變化趨勢折線圖
+                    </h3>
+                    <p class="text-xs sm:text-sm text-muted mt-0.5">
+                        自動整合「體態照」與「單獨體重紀錄」，滑鼠懸停或點擊圓點即可查看變化。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4 項體重指標總覽 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                <div class="bg-oatmeal border border-sand rounded-xl p-3 text-center">
+                    <div id="weightStatLatest" class="text-xl sm:text-2xl font-bold text-forest">--</div>
+                    <div class="text-xs text-muted mt-0.5">最新體重</div>
+                </div>
+                <div class="bg-oatmeal border border-sand rounded-xl p-3 text-center">
+                    <div id="weightStatMax" class="text-xl sm:text-2xl font-bold text-almond-dark">--</div>
+                    <div class="text-xs text-muted mt-0.5">最高體重</div>
+                </div>
+                <div class="bg-oatmeal border border-sand rounded-xl p-3 text-center">
+                    <div id="weightStatMin" class="text-xl sm:text-2xl font-bold text-emerald-700">--</div>
+                    <div class="text-xs text-muted mt-0.5">最低體重</div>
+                </div>
+                <div class="bg-oatmeal border border-sand rounded-xl p-3 text-center">
+                    <div id="weightStatDiff" class="text-xl sm:text-2xl font-bold text-muted">--</div>
+                    <div class="text-xs text-muted mt-0.5">累積變化</div>
+                </div>
+            </div>
+
+            <!-- 單獨新增體重紀錄表單 -->
+            <form id="weightOnlyForm" class="bg-oatmeal/70 rounded-xl p-4 border border-stone-200/80 mb-4">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                    <div class="sm:col-span-4">
+                        <label for="weightOnlyDateInput" class="block text-xs font-medium text-stone-600 mb-1">日期</label>
+                        <input
+                            id="weightOnlyDateInput"
+                            type="date"
+                            required
+                            class="h-10 w-full box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+                        />
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label for="weightOnlyValueInput" class="block text-xs font-medium text-stone-600 mb-1">體重 (kg)</label>
+                        <input
+                            id="weightOnlyValueInput"
+                            type="number"
+                            step="0.1"
+                            min="20"
+                            max="300"
+                            placeholder="例如：65.5"
+                            required
+                            class="h-10 w-full box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+                        />
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label for="weightOnlyWeekInput" class="block text-xs font-medium text-stone-600 mb-1">標籤（選填）</label>
+                        <input
+                            id="weightOnlyWeekInput"
+                            type="text"
+                            placeholder="例如：晨起空腹"
+                            class="h-10 w-full box-border px-3 rounded-xl bg-white border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+                        />
+                    </div>
+                    <div class="sm:col-span-2">
+                        <button
+                            type="submit"
+                            class="h-10 w-full box-border px-4 rounded-xl bg-forest hover:bg-forest-light text-white text-sm font-semibold transition shadow-sm cursor-pointer whitespace-nowrap"
+                        >
+                            新增體重
+                        </button>
+                    </div>
+                </div>
+                <div id="weightOnlyList" class="flex flex-wrap gap-2 mt-3"></div>
+            </form>
+
+            <!-- 折線圖容器與空狀態 -->
+            <div id="weightChartEmpty" class="text-center py-8 px-4 bg-oatmeal/50 rounded-2xl border border-dashed border-sand">
+                <div class="text-3xl mb-1.5">📉</div>
+                <p id="weightChartEmptyText" class="text-xs sm:text-sm text-muted">
+                    目前尚無體重紀錄，新增 2 筆以上即可繪製完整變化折線圖！
+                </p>
+            </div>
+            <div id="weightChartWrapper" class="hidden relative bg-oatmeal/40 rounded-2xl border border-sand p-3 sm:p-4">
+                <div
+                    id="weightChartTooltip"
+                    class="hidden absolute top-3 right-3 z-10 bg-white/95 backdrop-blur-sm border border-sand rounded-xl px-3 py-2 shadow-sm text-xs pointer-events-none"
+                ></div>
+                <svg id="weightChartSvg" class="w-full h-auto block" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+        </section>
+
+        <!-- 區塊二：待辦行動小步驟清單 -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sand/70 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-sand/70">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-forest flex items-center gap-2">
+                        <span>✅</span>
+                        我的待辦行動小步驟
+                    </h3>
+                    <p class="text-xs sm:text-sm text-muted mt-0.5">
+                        從「探索百寶箱」卡片勾選的行動步驟會自動同步到這裡，提醒自己逐項完成。
+                    </p>
+                </div>
+                <div id="stepFilterGroup" class="inline-flex items-center bg-sand/60 p-1 rounded-xl self-start sm:self-auto">
+                    <button type="button" data-filter="all" class="step-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest shadow-sm transition cursor-pointer">全部</button>
+                    <button type="button" data-filter="pending" class="step-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-forest transition cursor-pointer">待完成</button>
+                    <button type="button" data-filter="done" class="step-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-forest transition cursor-pointer">已完成</button>
+                </div>
+            </div>
+            <div id="savedStepsList" class="space-y-2.5"></div>
+        </section>
+
+        <!-- 區塊三：我的健身與健康筆記 -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sand/70 mb-6">
+            <div class="pb-4 mb-4 border-b border-sand/70">
+                <h3 class="text-lg sm:text-xl font-bold text-forest flex items-center gap-2">
+                    <span>📝</span>
+                    我的健身與健康筆記
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mt-0.5">
+                    記錄訓練課表、飲食調整心得或身體回饋，隨時都能編輯回顧。
+                </p>
+            </div>
+
+            <form id="noteForm" class="bg-oatmeal/70 rounded-2xl p-4 border border-sand mb-5">
+                <input type="hidden" id="editingNoteId" value="" />
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
+                    <div class="sm:col-span-4">
+                        <label for="noteTopicInput" class="block text-xs font-semibold text-muted mb-1">分類標籤</label>
+                        <select
+                            id="noteTopicInput"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+                        >
+                            <option value="健身">🏋️ 健身</option>
+                            <option value="健康">🥗 健康</option>
+                            <option value="健心">🧘 健心</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-8">
+                        <label for="noteTitleInput" class="block text-xs font-semibold text-muted mb-1">筆記標題</label>
+                        <input
+                            id="noteTitleInput"
+                            type="text"
+                            placeholder="例如：本週深蹲重量紀錄與發力提醒"
+                            required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+                        />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="noteContentInput" class="block text-xs font-semibold text-muted mb-1">筆記內容</label>
+                    <textarea
+                        id="noteContentInput"
+                        rows="3"
+                        placeholder="寫下你的觀察、計畫或身體回饋..."
+                        required
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand text-sm text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest resize-y"
+                    ></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-2">
+                    <button
+                        id="cancelEditNoteBtn"
+                        type="button"
+                        class="hidden px-4 py-2 rounded-xl bg-white border border-sand text-sm font-medium text-muted hover:text-ink transition"
+                    >
+                        取消編輯
+                    </button>
+                    <button
+                        id="saveNoteBtn"
+                        type="submit"
+                        class="px-5 py-2 rounded-xl bg-forest hover:bg-forest-light text-white text-sm font-semibold transition shadow-sm cursor-pointer"
+                    >
+                        新增筆記
+                    </button>
+                </div>
+            </form>
+
+            <div id="notesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 區塊四：我的收藏文章 -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sand/70">
+            <div class="pb-4 mb-4 border-b border-sand/70">
+                <h3 class="text-lg sm:text-xl font-bold text-forest flex items-center gap-2">
+                    <span>🔖</span>
+                    我的收藏文章
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mt-0.5">
+                    快速回顧您標記為收藏的實證頻道與醫學指南。
+                </p>
+            </div>
+            <div id="favoritesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="mt-auto border-t border-sand/80 bg-white/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted text-center sm:text-left">
+                <span class="font-medium text-forest">
+                    © 2026 健身・健康・健心 資訊百寶箱 — 📅 每週固定更新時間：每週一、每週五 09:00（台灣時間）
+                </span>
+                <span>
+                    隱私提醒：所有收藏、行動步驟、筆記與體態照片皆僅儲存於您的個人裝置瀏覽器中（localStorage）。
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast 提示訊息 -->
+    <div
+        id="toastEl"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink text-white text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2"
+    ></div>
+
+    <!-- 體態照放大檢視燈箱（Lightbox） -->
+    <div
+        id="physiqueLightbox"
+        class="hidden fixed inset-0 z-50 bg-ink/85 backdrop-blur-sm flex items-center justify-center p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-label="體態照放大檢視"
+    >
+        <div class="relative bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl fade-in">
+            <button
+                type="button"
+                onclick="closePhysiqueLightbox()"
+                class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-ink/70 hover:bg-ink text-white flex items-center justify-center transition cursor-pointer"
+                title="關閉檢視"
+            >
+                ✕
+            </button>
+            <div class="bg-oatmeal max-h-[65vh] flex items-center justify-center overflow-hidden">
+                <img id="lightboxImg" src="" alt="體態照放大圖" class="w-full h-full max-h-[65vh] object-contain" />
+            </div>
+            <div class="p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span id="lightboxWeek" class="px-2.5 py-0.5 rounded-full bg-forest text-white text-xs font-semibold"></span>
+                    <span id="lightboxWeight" class="hidden px-2.5 py-0.5 rounded-full bg-almond-soft text-almond-dark text-xs font-bold"></span>
+                </div>
+                <div id="lightboxDate" class="text-xs text-muted mb-2"></div>
+                <p id="lightboxNote" class="text-sm text-ink leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. 安全的 localStorage 讀寫工具（全面包裹 try/catch）
+        // ============================================================
+        function loadFromStorage(key, fallbackValue) {
+            try {
+                const raw = window.localStorage.getItem(key);
+                if (!raw) return fallbackValue;
+                const parsed = JSON.parse(raw);
+                return parsed !== null && parsed !== undefined ? parsed : fallbackValue;
+            } catch (err) {
+                console.warn('讀取 localStorage 失敗:', key, err);
+                return fallbackValue;
+            }
+        }
+
+        function saveToStorage(key, value) {
+            try {
+                window.localStorage.setItem(key, JSON.stringify(value));
+                return { ok: true };
+            } catch (err) {
+                console.warn('寫入 localStorage 失敗:', key, err);
+                return { ok: false, error: err };
+            }
+        }
+
+        function escapeHTML(str) {
+            if (typeof str !== 'string') return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toastEl = document.getElementById('toastEl');
+            if (!toastEl) return;
+            toastEl.textContent = message;
+            toastEl.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        // ============================================================
+        // 2. 實證內容資料庫（含越功能、PEETA 葛格及醫學期刊指南）
+        // ============================================================
+        const TOPICS = [
+            { id: 'all', label: '全部主題', icon: '✨' },
+            { id: 'fitness', label: '健身', icon: '🏋️' },
+            { id: 'health', label: '健康', icon: '🥗' },
+            { id: 'mind', label: '健心', icon: '🧘' }
+        ];
+
+        const AGE_GROUPS = [
+            { id: 'all', label: '全部年齡層' },
+            { id: 'young_adult', label: '年輕人' },
+            { id: 'teen', label: '青少年' },
+            { id: 'child', label: '兒童' },
+            { id: 'senior', label: '老人' }
+        ];
+
+        const RESOURCES = [
+            // --- 越診所｜功能醫學 x 陳君琳醫師（越功能） ---
+            {
+                id: 'yue-01',
+                title: '慢性疲勞、睡不飽？功能醫學帶你找出粒線體與荷爾蒙元凶',
+                sourceType: 'youtube',
+                sourceName: '越診所｜功能醫學 x 陳君琳醫師（越功能）',
+                topic: 'health',
+                age: 'young_adult',
+                ageLabel: '年輕人',
+                summary: '從功能醫學視角解析現代上班族長期疲勞的根源，包含血糖震盪、慢性發炎與壓力荷爾蒙皮質醇失衡，並提供可執行的飲食與作息調整策略。',
+                keywords: ['越功能', '功能醫學', '慢性疲勞', '粒線體', '睡眠', '皮質醇', '陳君琳'],
+                url: 'https://www.youtube.com/results?search_query=越功能+陳君琳醫師+慢性疲勞',
+                imageUrl: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '早晨起床後 30 分鐘內接觸自然陽光 10 分鐘，校正晝夜節律。',
+                    '午餐優先攝取優質蛋白質與蔬菜，降低精緻澱粉造成的餐後血糖驟降。',
+                    '睡前 1 小時調暗室內燈光並停止滑手機，幫助褪黑激素正常分泌。'
+                ]
+            },
+            {
+                id: 'yue-02',
+                title: '腸道健康與腦霧的關聯：打造抗發炎飲食與益生菌日常',
+                sourceType: 'youtube',
+                sourceName: '越診所｜功能醫學 x 陳君琳醫師（越功能）',
+                topic: 'mind',
+                age: 'young_adult',
+                ageLabel: '年輕人',
+                summary: '深入淺出說明「腸腦軸線（Gut-Brain Axis）」如何影響情緒穩定與專注力，教你分辨常見食物過敏原與建立多樣化纖維飲食。',
+                keywords: ['越功能', '腸腦軸', '腦霧', '益生菌', '抗發炎', '情緒'],
+                url: 'https://www.youtube.com/results?search_query=越功能+陳君琳醫師+腸道健康+腦霧',
+                imageUrl: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '每天吃足至少 5 種不同顏色的天然蔬果，增加腸道好菌多樣性。',
+                    '連續 7 天記錄用餐後是否出現腹脹、嗜睡或注意力下降，找出潛在敏感食物。',
+                    '每週補充 2–3 次天然發酵食品（如無糖優格、泡菜或味噌）。'
+                ]
+            },
+            // --- 營養健身葛格 Peeta（PEETA 葛格） ---
+            {
+                id: 'peeta-01',
+                title: '增肌減脂科學化指南：熱量赤字、蛋白質與漸進式超負荷',
+                sourceType: 'youtube',
+                sourceName: '營養健身葛格 Peeta（PEETA 葛格）',
+                topic: 'fitness',
+                age: 'young_adult',
+                ageLabel: '年輕人',
+                summary: '結合營養學與運動科學實證，清楚拆解如何設定每日總熱量消耗（TDEE）、蛋白質攝取克數，以及避免減脂期掉肌肉的阻力訓練原則。',
+                keywords: ['PEETA', 'Peeta葛格', '增肌減脂', 'TDEE', '蛋白質', '重訓'],
+                url: 'https://www.youtube.com/results?search_query=PEETA葛格+增肌減脂+TDEE',
+                imageUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '每公斤體重每日攝取 1.6–2.0 克蛋白質，平均分配至三餐與訓練後。',
+                    '每週固定記錄 2–3 次主要複合動作（深蹲、硬舉、臥推）的重量與次數。',
+                    '以每週體重穩定下降 0.5–1% 為減脂目標，避免過度節食。'
+                ]
+            },
+            {
+                id: 'peeta-02',
+                title: '忙碌外食族增肌減脂餐攻略：超商與自助餐怎麼挑最有效率？',
+                sourceType: 'youtube',
+                sourceName: '營養健身葛格 Peeta（PEETA 葛格）',
+                topic: 'health',
+                age: 'young_adult',
+                ageLabel: '年輕人',
+                summary: '專為外食族群整理的實戰搭配法，教你快速看懂營養標示，在超商、自助餐與健身餐盒中精準湊足蛋白質、好油脂與優質碳水。',
+                keywords: ['PEETA', 'Peeta葛格', '外食', '超商減脂', '營養標示', '飲食'],
+                url: 'https://www.youtube.com/results?search_query=PEETA葛格+外食+超商減脂',
+                imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '購買超商食品前先翻到背面看「每份蛋白質」是否大於 15 克。',
+                    '自助餐優先選擇清蒸、滷製或乾煎主菜，避開裹粉油炸與濃稠勾芡。',
+                    '外食蔬菜量不足時，可隨身補充一盒生菜沙拉或無糖高纖豆漿。'
+                ]
+            },
+            // --- 醫學期刊與權威指南 / 其他實證頻道 ---
+            {
+                id: 'acsm-01',
+                title: 'ACSM 成人阻力訓練與心肺適能最新實證建議',
+                sourceType: 'journal',
+                sourceName: '美國運動醫學會（ACSM）',
+                topic: 'fitness',
+                age: 'young_adult',
+                ageLabel: '年輕人',
+                summary: '權威運動醫學指引指出，每週至少 150 分鐘中等強度有氧運動，搭配 2 天以上涵蓋大肌群的肌力訓練，能顯著降低心血管疾病與全因死亡率。',
+                keywords: ['ACSM', '醫學期刊', '有氧運動', '阻力訓練', '心肺'],
+                url: 'https://www.acsm.org/',
+                imageUrl: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '本週安排 2 次 30 分鐘的全身阻力訓練（深蹲、推、拉、核心）。',
+                    '通勤或午休累積每日快走 30 分鐘，讓心跳微喘但仍可說話。',
+                    '訓練後進行 5–10 分鐘靜態伸展，維持關節活動度。'
+                ]
+            },
+            {
+                id: 'who-teen-01',
+                title: 'WHO 青少年身體活動指引：每天 60 分鐘動出專注力與好體力',
+                sourceType: 'journal',
+                sourceName: '世界衛生組織（WHO）',
+                topic: 'fitness',
+                age: 'teen',
+                ageLabel: '青少年',
+                summary: '針對 12–17 歲青少年研究顯示，每天累計 60 分鐘中高強度身體活動，不僅強化骨骼密度與肌力，更能明顯提升學業專注與睡眠品質。',
+                keywords: ['WHO', '青少年', '骨骼', '生長', '運動指引'],
+                url: 'https://www.who.int/health-topics/physical-activity',
+                imageUrl: 'https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '放學後參加籃球、羽球、跳繩或社團運動至少 40 分鐘。',
+                    '減少連續久坐讀書或滑手機超過 50 分鐘，起來伸展 5 分鐘。',
+                    '每週加入 3 次強化骨骼的跳躍或負重體能活動。'
+                ]
+            },
+            {
+                id: 'mohw-teen-02',
+                title: '青少年成長期營養指南：鈣質、鐵質與睡眠黃金期',
+                sourceType: 'journal',
+                sourceName: '衛生福利部國民健康署',
+                topic: 'health',
+                age: 'teen',
+                ageLabel: '青少年',
+                summary: '青春期是身高與骨量累積的關鍵窗口，建議每日攝取足量乳品與高鈣食物、避免含糖飲料影響鈣吸收，並確保每晚 8–10 小時睡眠。',
+                keywords: ['衛福部', '青少年', '長高', '鈣質', '睡眠'],
+                url: 'https://www.hpa.gov.tw/',
+                imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '每天早晚各喝一杯鮮奶或無糖優酪乳，補足成長期鈣質。',
+                    '將手搖含糖飲料改為無糖茶或白開水，減少空熱量攝取。',
+                    '設定晚上 11 點前上床睡覺，讓生長激素於深層睡眠高峰分泌。'
+                ]
+            },
+            {
+                id: 'mind-teen-01',
+                title: '青少年壓力調適與社群焦慮減緩：正念呼吸練習',
+                sourceType: 'youtube',
+                sourceName: '臺灣心理健康促進頻道（實證導讀）',
+                topic: 'mind',
+                age: 'teen',
+                ageLabel: '青少年',
+                summary: '面對課業考試與社群比較心理，學習 4-7-8 呼吸法與數位斷捨離，能在 3 分鐘內有效降低交感神經亢奮與焦慮感。',
+                keywords: ['青少年', '正念', '壓力', '社群焦慮', '呼吸法'],
+                url: 'https://www.youtube.com/results?search_query=正念呼吸+青少年壓力調適',
+                imageUrl: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '考試或睡前緊張時，練習「吸氣 4 秒、憋氣 7 秒、慢吐 8 秒」共 4 輪。',
+                    '每天設定晚上 10 點後開啟手機「勿擾模式」，減少睡前社群刺激。',
+                    '每週寫下 3 件讓自己感到有成就感或感謝的小事。'
+                ]
+            },
+            {
+                id: 'child-fit-01',
+                title: '兒童大肌肉發展與趣味體能遊戲：從快樂中建立運動習慣',
+                sourceType: 'journal',
+                sourceName: '美國兒科學會（AAP）',
+                topic: 'fitness',
+                age: 'child',
+                ageLabel: '兒童',
+                summary: '學齡兒童不需要高強度重訓，透過跑跳、攀爬、球類與平衡遊戲，即可全面促進協調力、神經系統發育與自信心。',
+                keywords: ['兒童', '兒科學會', '大肌肉', '體能遊戲', '發育'],
+                url: 'https://www.aap.org/',
+                imageUrl: 'https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '週末安排公園戶外活動 60 分鐘，多玩盪鞦韆、攀爬架或丟接球。',
+                    '在家和孩子玩「跳格子」或「動物走路模仿」，訓練核心與平衡感。',
+                    '限制非課業螢幕時間每天不超過 1–2 小時。'
+                ]
+            },
+            {
+                id: 'child-health-01',
+                title: '兒童視力保健與均衡飲食：護眼 3010 與遠離超加工零食',
+                sourceType: 'journal',
+                sourceName: '衛生福利部國民健康署',
+                topic: 'health',
+                age: 'child',
+                ageLabel: '兒童',
+                summary: '實證研究指出，每日戶外日照至少 120 分鐘是預防兒童近視最有效的方法之一，搭配天然原型食物能維持穩定專注力。',
+                keywords: ['兒童', '護眼', '3010', '近視預防', '飲食'],
+                url: 'https://www.hpa.gov.tw/',
+                imageUrl: 'https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '嚴格落實「用眼 30 分鐘、休息 10 分鐘」，並眺望 6 公尺外遠處。',
+                    '每天累計戶外活動 2 小時，讓自然光線幫助視網膜健康發育。',
+                    '點心優先準備水果、毛豆或堅果，取代高糖高鈉的包裝零食。'
+                ]
+            },
+            {
+                id: 'child-mind-01',
+                title: '陪伴孩子認識情緒：建立安全感與挫折復原力',
+                sourceType: 'youtube',
+                sourceName: '兒童心理與親子教養實證頻道',
+                topic: 'mind',
+                age: 'child',
+                ageLabel: '兒童',
+                summary: '教導家長如何用「命名情緒」與「共感傾聽」，幫助兒童在面對生氣或挫折時，學會安全表達感受而不是壓抑或爆發。',
+                keywords: ['兒童', '情緒教育', '親子', '安全感', '復原力'],
+                url: 'https://www.youtube.com/results?search_query=兒童情緒教育+安全感+心理師',
+                imageUrl: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '孩子生氣時先說出他的感受：「我知道你因為沒完成覺得很生氣。」',
+                    '睡前花 10 分鐘共讀或聊聊「今天最開心與最困擾的一件事」。',
+                    '稱讚孩子的「努力過程」而非只誇獎聰明或結果。'
+                ]
+            },
+            {
+                id: 'senior-fit-01',
+                title: '銀髮族防跌與肌少症預防：安全坐站訓練與平衡練習',
+                sourceType: 'journal',
+                sourceName: '亞洲肌少症工作小組（AWGS）＆ 衛福部',
+                topic: 'fitness',
+                age: 'senior',
+                ageLabel: '老人',
+                summary: '65 歲以上長輩每週進行 2–3 次漸進式下肢肌力與平衡訓練（如扶椅深蹲、單腳站立），能顯著降低跌倒風險並維持獨立生活能力。',
+                keywords: ['老人', '銀髮', '肌少症', '防跌', '平衡訓練'],
+                url: 'https://www.hpa.gov.tw/',
+                imageUrl: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '每天進行 2 組「椅子起坐練習」，每組 8–10 下，雙手可輕扶穩固椅背。',
+                    '刷牙或等水開時，手扶流理台練習單腳站立各 15–30 秒。',
+                    '檢查居家浴室與走廊動線，加上防滑墊並確保夜間照明充足。'
+                ]
+            },
+            {
+                id: 'senior-health-01',
+                title: '熟齡長輩蛋白質攝取與慢性病照護：三餐均分更好吸收',
+                sourceType: 'journal',
+                sourceName: '台灣老年學暨老年醫學會',
+                topic: 'health',
+                age: 'senior',
+                ageLabel: '老人',
+                summary: '研究顯示長輩對蛋白質的合成效率下降，建議每日每公斤體重攝取 1.0–1.2 克優質蛋白質，且三餐平均分配（豆、魚、蛋、肉）效果最佳。',
+                keywords: ['老人', '蛋白質', '肌少症', '營養', '慢性病'],
+                url: 'https://www.tagg.org.tw/',
+                imageUrl: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '早餐不要只吃白粥配醬菜，加入一顆水煮蛋或一杯無糖豆漿。',
+                    '優先選擇魚肉、豆腐、蒸蛋等質地軟嫩好咀嚼的優質蛋白質。',
+                    '每日定時量測血壓與喝足溫開水（分次小口飲用）。'
+                ]
+            },
+            {
+                id: 'senior-mind-01',
+                title: '樂齡護腦與社交處方：預防失智與維持心理幸福感',
+                sourceType: 'journal',
+                sourceName: '《刺胳針》（The Lancet）失智預防委員會',
+                topic: 'mind',
+                age: 'senior',
+                ageLabel: '老人',
+                summary: '國際頂尖醫學期刊指出，維持社交互動、規律運動、保護聽力與持續學習新事物，能降低高達 40% 的可預防失智風險因子。',
+                keywords: ['老人', '失智預防', '社交', '刺胳針', '健心'],
+                url: 'https://www.thelancet.com/',
+                imageUrl: 'https://images.unsplash.com/photo-1516726817505-f5ed825624d8?auto=format&fit=crop&w=800&q=80',
+                steps: [
+                    '每週至少安排 2 次與親友面對面聚會、社區據點共餐或志工活動。',
+                    '每天進行 15 分鐘動腦活動（下棋、閱讀、寫日記或學習使用新 App）。',
+                    '若感覺聽力逐漸模糊，及早安排專業聽力檢查以維持社交自信。'
+                ]
+            }
+        ];
+
+        // ============================================================
+        // 3. 應用程式狀態與 Storage Keys
+        // ============================================================
+        const STORAGE_KEYS = {
+            favorites: 'wellness_toolbox_favorites_v2',
+            steps: 'wellness_toolbox_saved_steps_v2',
+            notes: 'wellness_toolbox_notes_v2',
+            physique: 'wellness_toolbox_physique_v2',
+            weights: 'wellness_toolbox_weights_v2',
+            checkins: 'wellness_toolbox_checkins_v1'
+        };
+
+        const state = {
+            currentView: 'explore', // 'explore' | 'personal'
+            selectedTopic: 'all',
+            selectedAge: 'all',
+            searchQuery: '',
+            stepFilter: 'all', // 'all' | 'pending' | 'done'
+            physiqueSort: 'date_desc', // 'date_desc' | 'date_asc' | 'weight_asc' | 'weight_desc'
+            expandedCardIds: new Set(),
+            pendingPhysiqueDataUrl: '',
+            favorites: loadFromStorage(STORAGE_KEYS.favorites, []),
+            savedSteps: loadFromStorage(STORAGE_KEYS.steps, []),
+            notes: loadFromStorage(STORAGE_KEYS.notes, []),
+            physiqueLogs: loadFromStorage(STORAGE_KEYS.physique, []),
+            weightLogs: loadFromStorage(STORAGE_KEYS.weights, []),
+            checkins: loadFromStorage(STORAGE_KEYS.checkins, [])
+        };
+
+        // 確保資料型態安全
+        if (!Array.isArray(state.favorites)) state.favorites = [];
+        if (!Array.isArray(state.savedSteps)) state.savedSteps = [];
+        if (!Array.isArray(state.notes)) state.notes = [];
+        if (!Array.isArray(state.physiqueLogs)) state.physiqueLogs = [];
+        if (!Array.isArray(state.weightLogs)) state.weightLogs = [];
+        if (!Array.isArray(state.checkins)) state.checkins = [];
+
+        // ============================================================
+        // 4. 主題輔助樣式與圖片載入失敗備援
+        // ============================================================
+        function getTopicMeta(topic) {
+            switch (topic) {
+                case 'fitness':
+                    return { label: '健身', emoji: '🏋️', badgeClass: 'bg-forest-soft text-forest', gradient: 'from-emerald-800/85 to-teal-600/85' };
+                case 'health':
+                    return { label: '健康', emoji: '🥗', badgeClass: 'bg-almond-soft text-almond-dark', gradient: 'from-amber-700/85 to-orange-500/85' };
+                case 'mind':
+                    return { label: '健心', emoji: '🧘', badgeClass: 'bg-indigo-50 text-indigo-700', gradient: 'from-slate-700/85 to-emerald-700/85' };
+                default:
+                    return { label: '綜合', emoji: '🌿', badgeClass: 'bg-sand text-ink', gradient: 'from-forest to-forest-light' };
+            }
+        }
+
+        window.handleCoverImgError = function (imgEl, topic) {
+            const meta = getTopicMeta(topic);
+            const fallback = document.createElement('div');
+            fallback.className = `w-full h-full bg-gradient-to-br ${meta.gradient} flex flex-col items-center justify-center text-white p-4`;
+            fallback.innerHTML = `<span class="text-4xl mb-1">${meta.emoji}</span><span class="text-xs font-semibold opacity-90">${meta.label}實證精選</span>`;
+            imgEl.replaceWith(fallback);
+        };
+
+        // ============================================================
+        // 5. 頂部統計與分頁切換
+        // ============================================================
+        function updateHeaderAndTabs() {
+            const pendingStepsCount = state.savedSteps.filter(s => !s.done).length;
+            const totalBadge = state.favorites.length + pendingStepsCount + state.notes.length + state.physiqueLogs.length;
+
+            const badgeEl = document.getElementById('personalTotalBadge');
+            if (badgeEl) badgeEl.textContent = String(totalBadge);
+
+            const exploreTabBtn = document.getElementById('exploreTabBtn');
+            const personalTabBtn = document.getElementById('personalTabBtn');
+            const exploreView = document.getElementById('exploreView');
+            const personalView = document.getElementById('personalView');
+
+            if (state.currentView === 'explore') {
+                exploreTabBtn.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-white text-forest shadow-sm transition cursor-pointer';
+                personalTabBtn.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-muted hover:text-forest transition whitespace-nowrap cursor-pointer';
+                exploreView.classList.remove('hidden');
+                personalView.classList.add('hidden');
+            } else {
+                personalTabBtn.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-white text-forest shadow-sm transition whitespace-nowrap cursor-pointer';
+                exploreTabBtn.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-muted hover:text-forest transition cursor-pointer';
+                exploreView.classList.add('hidden');
+                personalView.classList.remove('hidden');
+            }
+
+            // 更新個人頁統計
+            const statStreak = document.getElementById('statStreakCount');
+            const statSteps = document.getElementById('statStepsCount');
+            const statPhysique = document.getElementById('statPhysiqueCount');
+            const statNotes = document.getElementById('statNotesCount');
+            const statFavs = document.getElementById('statFavsCount');
+
+            if (statStreak) {
+                const { streak } = computeWorkoutStats();
+                statStreak.textContent = `${streak} 天`;
+            }
+            if (statSteps) statSteps.textContent = String(pendingStepsCount);
+            if (statPhysique) statPhysique.textContent = String(state.physiqueLogs.length);
+            if (statNotes) statNotes.textContent = String(state.notes.length);
+            if (statFavs) statFavs.textContent = String(state.favorites.length);
+        }
+
+        function switchView(viewName) {
+            state.currentView = viewName;
+            updateHeaderAndTabs();
+            if (viewName === 'personal') {
+                renderPersonalPage();
+            } else {
+                renderCards();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // 6. 分頁一：探索百寶箱（篩選與卡片渲染）
+        // ============================================================
+        function renderFilters() {
+            const topicContainer = document.getElementById('topicFilters');
+            const ageContainer = document.getElementById('ageFilters');
+
+            topicContainer.innerHTML = TOPICS.map(t => {
+                const active = state.selectedTopic === t.id;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectTopic('${t.id}')"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border cursor-pointer ${
+                            active
+                                ? 'bg-forest text-white border-forest shadow-sm'
+                                : 'bg-oatmeal text-ink border-sand hover:bg-forest-soft hover:text-forest'
+                        }"
+                    >
+                        <span class="mr-1">${t.icon}</span>${t.label}
+                    </button>
+                `;
+            }).join('');
+
+            ageContainer.innerHTML = AGE_GROUPS.map(a => {
+                const active = state.selectedAge === a.id;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectAge('${a.id}')"
+                        class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border cursor-pointer ${
+                            active
+                                ? 'bg-almond text-white border-almond shadow-sm'
+                                : 'bg-oatmeal text-muted border-sand hover:bg-almond-soft hover:text-almond-dark'
+                        }"
+                    >
+                        ${a.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.selectTopic = function (topicId) {
+            state.selectedTopic = topicId;
+            renderFilters();
+            renderCards();
+        };
+
+        window.selectAge = function (ageId) {
+            state.selectedAge = ageId;
+            renderFilters();
+            renderCards();
+        };
+
+        window.resetAllFilters = function () {
+            state.selectedTopic = 'all';
+            state.selectedAge = 'all';
+            state.searchQuery = '';
+            const searchInput = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (searchInput) searchInput.value = '';
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderFilters();
+            renderCards();
+        };
+
+        function getFilteredResources() {
+            const q = state.searchQuery.trim().toLowerCase();
+            return RESOURCES.filter(item => {
+                const matchTopic = state.selectedTopic === 'all' || item.topic === state.selectedTopic;
+                const matchAge = state.selectedAge === 'all' || item.age === state.selectedAge;
+                const matchSearch = !q || [
+                    item.title,
+                    item.sourceName,
+                    item.summary,
+                    item.ageLabel,
+                    ...(item.keywords || [])
+                ].some(text => text.toLowerCase().includes(q));
+                return matchTopic && matchAge && matchSearch;
+            });
+        }
+
+        function isStepSaved(articleId, stepIndex) {
+            const key = `${articleId}__${stepIndex}`;
+            return state.savedSteps.some(s => s.key === key);
+        }
+
+        window.toggleFavorite = function (articleId) {
+            const idx = state.favorites.indexOf(articleId);
+            if (idx === -1) {
+                state.favorites.push(articleId);
+                showToast('已加入我的收藏文章');
+            } else {
+                state.favorites.splice(idx, 1);
+                showToast('已從收藏移除');
+            }
+            saveToStorage(STORAGE_KEYS.favorites, state.favorites);
+            updateHeaderAndTabs();
+            if (state.currentView === 'explore') {
+                renderCards();
+            } else {
+                renderPersonalPage();
+            }
+        };
+
+        window.toggleCardExpand = function (articleId) {
+            if (state.expandedCardIds.has(articleId)) {
+                state.expandedCardIds.delete(articleId);
+            } else {
+                state.expandedCardIds.add(articleId);
+            }
+            renderCards();
+        };
+
+        window.toggleStepSync = function (articleId, stepIndex) {
+            const article = RESOURCES.find(r => r.id === articleId);
+            if (!article || !article.steps[stepIndex]) return;
+
+            const key = `${articleId}__${stepIndex}`;
+            const existingIdx = state.savedSteps.findIndex(s => s.key === key);
+
+            if (existingIdx === -1) {
+                state.savedSteps.unshift({
+                    key,
+                    articleId,
+                    stepIndex,
+                    text: article.steps[stepIndex],
+                    articleTitle: article.title,
+                    sourceName: article.sourceName,
+                    topic: article.topic,
+                    ageLabel: article.ageLabel,
+                    done: false
+                });
+                showToast('已加入「找到更強壯的自己」待辦清單！');
+            } else {
+                state.savedSteps.splice(existingIdx, 1);
+                showToast('已從待辦行動清單移除');
+            }
+
+            saveToStorage(STORAGE_KEYS.steps, state.savedSteps);
+            updateHeaderAndTabs();
+            if (state.currentView === 'explore') {
+                renderCards();
+            } else {
+                renderPersonalPage();
+            }
+        };
+
+        function renderCards() {
+            const grid = document.getElementById('cardsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultCount = document.getElementById('resultCount');
+            const list = getFilteredResources();
+
+            if (resultCount) resultCount.textContent = String(list.length);
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = list.map(item => {
+                const topicMeta = getTopicMeta(item.topic);
+                const isFav = state.favorites.includes(item.id);
+                const isExpanded = state.expandedCardIds.has(item.id);
+                const sourceLabel = item.sourceType === 'youtube' ? 'YouTube 實證頻道' : '醫學期刊與指南';
+                const sourceIcon = item.sourceType === 'youtube' ? '▶️' : '📄';
+
+                return `
+                    <article class="group bg-white rounded-3xl shadow-soft border border-sand/70 overflow-hidden flex flex-col hover:border-forest/30 transition duration-200">
+                        <!-- 16:9 輔助照片區 -->
+                        <div class="relative aspect-video w-full overflow-hidden bg-sand/40">
+                            <img
+                                src="${escapeHTML(item.imageUrl)}"
+                                alt="${escapeHTML(item.title)}"
+                                loading="lazy"
+                                onerror="handleCoverImgError(this, '${item.topic}')"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ink/70 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1">
+                                <span>${sourceIcon}</span>
+                                <span>${sourceLabel}</span>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="toggleFavorite('${item.id}')"
+                                class="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-sm backdrop-blur-sm transition cursor-pointer ${
+                                    isFav ? 'bg-almond text-white' : 'bg-white/90 text-muted hover:text-almond'
+                                }"
+                                title="${isFav ? '取消收藏' : '加入收藏'}"
+                            >
+                                ${isFav ? '★' : '☆'}
+                            </button>
+                        </div>
+
+                        <!-- 卡片文字內容 -->
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${topicMeta.badgeClass}">
+                                    ${topicMeta.emoji} ${topicMeta.label}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-oatmeal text-muted border border-sand">
+                                    ${escapeHTML(item.ageLabel)}
+                                </span>
+                            </div>
+
+                            <h3 class="text-base font-bold text-ink leading-snug mb-1.5 group-hover:text-forest transition">
+                                ${escapeHTML(item.title)}
+                            </h3>
+                            <p class="text-xs font-medium text-forest/85 mb-2.5">
+                                來源：${escapeHTML(item.sourceName)}
+                            </p>
+                            <p class="text-sm text-muted leading-relaxed mb-4 flex-1">
+                                ${escapeHTML(item.summary)}
+                            </p>
+
+                            <!-- 展開行動小步驟 -->
+                            <div class="border-t border-sand/70 pt-3 mb-3">
+                                <button
+                                    type="button"
+                                    onclick="toggleCardExpand('${item.id}')"
+                                    class="w-full flex items-center justify-between text-xs font-semibold text-forest hover:text-forest-dark py-1 transition cursor-pointer"
+                                >
+                                    <span>💡 給此族群的 3 個行動小步驟</span>
+                                    <span>${isExpanded ? '▲ 收合' : '▼ 展開勾選'}</span>
+                                </button>
+                                ${isExpanded ? `
+                                    <div class="mt-2.5 space-y-2 fade-in">
+                                        ${item.steps.map((step, idx) => {
+                                            const checked = isStepSaved(item.id, idx);
+                                            return `
+                                                <label class="flex items-start gap-2.5 p-2.5 rounded-xl cursor-pointer transition border ${
+                                                    checked
+                                                        ? 'bg-forest-soft/70 border-forest/20'
+                                                        : 'bg-oatmeal/70 border-sand hover:bg-oatmeal'
+                                                }">
+                                                    <input
+                                                        type="checkbox"
+                                                        ${checked ? 'checked' : ''}
+                                                        onchange="toggleStepSync('${item.id}', ${idx})"
+                                                        class="mt-0.5 w-4 h-4 rounded accent-forest shrink-0 cursor-pointer"
+                                                    />
+                                                    <span class="text-xs text-ink leading-relaxed">
+                                                        ${escapeHTML(step)}
+                                                        ${checked ? '<span class="block text-[10px] font-semibold text-forest mt-0.5">✓ 已同步至個人頁待辦清單</span>' : ''}
+                                                    </span>
+                                                </label>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- 外部連結按鈕 -->
+                            <a
+                                href="${escapeHTML(item.url)}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-forest hover:bg-forest-light text-white text-sm font-semibold transition shadow-sm"
+                            >
+                                <span>${item.sourceType === 'youtube' ? '前往觀看影片' : '查閱期刊與指南'}</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // 7. 分頁二：找到更強壯的自己（個人化頁面完整渲染）
+        // ============================================================
+        function renderPersonalPage() {
+            updateHeaderAndTabs();
+            renderWorkoutCheckinSection();
+            renderPhysiqueSection();
+            renderWeightChartSection();
+            renderSavedStepsSection();
+            renderNotesSection();
+            renderFavoritesSection();
+        }
+
+        // --- 7.0 每日運動打卡 & 堅持天數 ---
+        function getLocalDateStr(dateObj = new Date()) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function shiftDateStr(dateStr, deltaDays) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            dt.setDate(dt.getDate() + deltaDays);
+            return getLocalDateStr(dt);
+        }
+
+        function getWorkoutTypeEmoji(type) {
+            const map = {
+                '重訓': '🏋️',
+                '皮拉提斯': '🧘‍♀️',
+                '慢跑': '🏃',
+                '快走 / 散步': '🚶',
+                '游泳': '🏊',
+                '瑜伽': '🧘',
+                '伸展放鬆': '🤸',
+                '居家徒手': '💪'
+            };
+            return map[type] || '✨';
+        }
+
+        function computeWorkoutStats() {
+            const todayStr = getLocalDateStr();
+            const yesterdayStr = shiftDateStr(todayStr, -1);
+
+            const uniqueDates = new Set(
+                state.checkins
+                    .map(c => c.date)
+                    .filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d))
+            );
+
+            const checkedInToday = uniqueDates.has(todayStr);
+            const checkedInYesterday = uniqueDates.has(yesterdayStr);
+
+            let streak = 0;
+            if (checkedInToday || checkedInYesterday) {
+                let cursor = checkedInToday ? todayStr : yesterdayStr;
+                while (uniqueDates.has(cursor)) {
+                    streak++;
+                    cursor = shiftDateStr(cursor, -1);
+                }
+            }
+
+            // 計算本週（週一至週日）累計運動分鐘數
+            const now = new Date();
+            const dayOfWeek = now.getDay(); // 0=Sun, 1=Mon...
+            const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+            const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
+            const mondayStr = getLocalDateStr(monday);
+            const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+            const sundayStr = getLocalDateStr(sunday);
+
+            const weekMinutes = state.checkins.reduce((sum, c) => {
+                if (c.date >= mondayStr && c.date <= sundayStr) {
+                    const mins = parseInt(c.duration, 10);
+                    return sum + (isNaN(mins) ? 0 : mins);
+                }
+                return sum;
+            }, 0);
+
+            return {
+                streak,
+                totalDays: uniqueDates.size,
+                weekMinutes,
+                checkedInToday,
+                checkedInYesterday
+            };
+        }
+
+        function updateCheckinSubmitLabel() {
+            const dateInput = document.getElementById('checkinDateInput');
+            const submitBtn = document.getElementById('checkinSubmitBtn');
+            if (!dateInput || !submitBtn) return;
+            const todayStr = getLocalDateStr();
+            submitBtn.textContent = !dateInput.value || dateInput.value === todayStr ? '完成今日打卡' : '補登打卡紀錄';
+        }
+
+        function syncDurationQuickBtnStyles(activeMin) {
+            document.querySelectorAll('.duration-chip').forEach(btn => {
+                const isMatch = String(btn.dataset.min) === String(activeMin);
+                btn.className = `duration-chip px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                    isMatch
+                        ? 'bg-forest text-white border-forest'
+                        : 'bg-white border-sand text-muted hover:text-forest hover:border-forest'
+                }`;
+            });
+        }
+
+        function renderWorkoutCheckinSection() {
+            const dateInput = document.getElementById('checkinDateInput');
+            if (dateInput && !dateInput.value) {
+                dateInput.value = getLocalDateStr();
+            }
+            updateCheckinSubmitLabel();
+
+            const stats = computeWorkoutStats();
+
+            const badge = document.getElementById('streakStatusBadge');
+            const headline = document.getElementById('streakHeadline');
+            const subtext = document.getElementById('streakSubtext');
+            const totalDaysEl = document.getElementById('checkinTotalDays');
+            const weekMinsEl = document.getElementById('checkinWeekMinutes');
+
+            if (headline) headline.textContent = `${stats.streak} 天`;
+            if (totalDaysEl) totalDaysEl.textContent = `${stats.totalDays} 天`;
+            if (weekMinsEl) weekMinsEl.textContent = `${stats.weekMinutes} 分`;
+
+            if (badge && subtext) {
+                if (stats.checkedInToday) {
+                    badge.textContent = '🎉 今日已完成打卡！';
+                    subtext.textContent = stats.streak >= 3
+                        ? '太棒了！你正在建立非常穩定的運動習慣，明天繼續保持！'
+                        : '今天的你也比昨天更強壯了一點，好好伸展休息吧！';
+                } else if (stats.checkedInYesterday && stats.streak > 0) {
+                    badge.textContent = '⏳ 今天還沒打卡喔，快來延續紀錄！';
+                    subtext.textContent = `昨天已完成運動，今天再動起來就能達成連續第 ${stats.streak + 1} 天！`;
+                } else {
+                    badge.textContent = '準備好開始今天的訓練了嗎？';
+                    subtext.textContent = '就算只有 15 分鐘散步或伸展，也是給自己最好的投資。';
+                }
+            }
+
+            // 渲染近期打卡紀錄
+            const historyCount = document.getElementById('checkinHistoryCount');
+            const historyList = document.getElementById('checkinHistoryList');
+            if (historyCount) historyCount.textContent = `共 ${state.checkins.length} 筆`;
+            if (!historyList) return;
+
+            if (state.checkins.length === 0) {
+                historyList.innerHTML = `
+                    <div class="text-center py-6 px-4 bg-oatmeal/50 rounded-2xl border border-dashed border-sand">
+                        <p class="text-xs sm:text-sm text-muted">尚未有運動打卡紀錄，完成上方表單開始你的第 1 天！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sorted = [...state.checkins].sort((a, b) => {
+                if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+
+            historyList.innerHTML = sorted.map(item => `
+                <div class="flex items-start sm:items-center justify-between gap-3 p-3 rounded-2xl bg-oatmeal/50 border border-sand hover:border-forest/25 transition">
+                    <div class="flex items-start sm:items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-white border border-sand flex items-center justify-center text-base shrink-0">
+                            ${getWorkoutTypeEmoji(item.type)}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-sm font-bold text-ink">${escapeHTML(item.type)}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">
+                                    ${escapeHTML(String(item.duration))} 分鐘
+                                </span>
+                                <span class="text-xs text-muted">${escapeHTML(item.date)}</span>
+                            </div>
+                            ${item.note ? `<p class="text-xs text-muted mt-0.5 break-words">${escapeHTML(item.note)}</p>` : ''}
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="deleteWorkoutCheckin('${escapeHTML(item.id)}')"
+                        class="text-muted hover:text-red-500 p-1.5 rounded-lg transition shrink-0 cursor-pointer text-xs"
+                        title="刪除此筆打卡"
+                    >
+                        🗑️
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.deleteWorkoutCheckin = function (id) {
+            state.checkins = state.checkins.filter(c => c.id !== id);
+            saveToStorage(STORAGE_KEYS.checkins, state.checkins);
+            showToast('已刪除運動打卡紀錄');
+            updateHeaderAndTabs();
+            renderWorkoutCheckinSection();
+        };
+
+        // --- 7.1 每週體態紀錄與 Before/After 對比 ---
+        function setDefaultPhysiqueInputs() {
+            const dateInput = document.getElementById('physiqueDateInput');
+            const weekInput = document.getElementById('physiqueWeekInput');
+            if (dateInput && !dateInput.value) {
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const d = String(now.getDate()).padStart(2, '0');
+                dateInput.value = `${y}-${m}-${d}`;
+            }
+            if (weekInput && !weekInput.value) {
+                weekInput.value = `第 ${state.physiqueLogs.length + 1} 週`;
+            }
+        }
+
+        function compressImageFile(file, maxWidth = 800, quality = 0.7) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('檔案讀取失敗'));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('圖片解析失敗'));
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderCompareSection() {
+            const compareSection = document.getElementById('compareSection');
+            const beforeSelect = document.getElementById('compareBeforeSelect');
+            const afterSelect = document.getElementById('compareAfterSelect');
+            const beforeBox = document.getElementById('compareBeforeImgBox');
+            const afterBox = document.getElementById('compareAfterImgBox');
+            const beforeMeta = document.getElementById('compareBeforeMeta');
+            const afterMeta = document.getElementById('compareAfterMeta');
+            const diffBadge = document.getElementById('compareWeightDiffBadge');
+
+            if (state.physiqueLogs.length < 2) {
+                compareSection.classList.add('hidden');
+                return;
+            }
+            compareSection.classList.remove('hidden');
+
+            const sortedAsc = [...state.physiqueLogs].sort((a, b) => (a.date > b.date ? 1 : a.date < b.date ? -1 : a.createdAt - b.createdAt));
+            const prevBefore = beforeSelect.value;
+            const prevAfter = afterSelect.value;
+
+            const optionsHTML = sortedAsc.map(log => {
+                const wStr = log.weight ? ` · ${log.weight}kg` : '';
+                return `<option value="${escapeHTML(log.id)}">${escapeHTML(log.weekLabel)} (${escapeHTML(log.date)}${wStr})</option>`;
+            }).join('');
+
+            beforeSelect.innerHTML = optionsHTML;
+            afterSelect.innerHTML = optionsHTML;
+
+            beforeSelect.value = sortedAsc.some(l => l.id === prevBefore) ? prevBefore : sortedAsc[0].id;
+            afterSelect.value = sortedAsc.some(l => l.id === prevAfter) ? prevAfter : sortedAsc[sortedAsc.length - 1].id;
+
+            const updateComparison = () => {
+                const b = state.physiqueLogs.find(l => l.id === beforeSelect.value);
+                const a = state.physiqueLogs.find(l => l.id === afterSelect.value);
+                if (b) {
+                    beforeBox.innerHTML = `<img src="${b.imageDataUrl}" alt="${escapeHTML(b.weekLabel)}" class="w-full h-full object-cover" />`;
+                    beforeMeta.textContent = `${b.weekLabel} · ${b.date}${b.weight ? ` · ${b.weight} kg` : ''}`;
+                }
+                if (a) {
+                    afterBox.innerHTML = `<img src="${a.imageDataUrl}" alt="${escapeHTML(a.weekLabel)}" class="w-full h-full object-cover" />`;
+                    afterMeta.textContent = `${a.weekLabel} · ${a.date}${a.weight ? ` · ${a.weight} kg` : ''}`;
+                }
+                if (b && a && b.weight && a.weight) {
+                    const diff = parseFloat(a.weight) - parseFloat(b.weight);
+                    const diffStr = diff > 0 ? `+${diff.toFixed(1)} kg` : `${diff.toFixed(1)} kg`;
+                    diffBadge.textContent = `體重變化：${diffStr}`;
+                    diffBadge.classList.remove('hidden');
+                } else {
+                    diffBadge.classList.add('hidden');
+                }
+            };
+
+            beforeSelect.onchange = updateComparison;
+            afterSelect.onchange = updateComparison;
+            updateComparison();
+        }
+
+        function renderPhysiqueSection() {
+            setDefaultPhysiqueInputs();
+            renderCompareSection();
+
+            const sortSelect = document.getElementById('physiqueSortSelect');
+            if (sortSelect) {
+                sortSelect.value = state.physiqueSort;
+            }
+
+            const countBadge = document.getElementById('albumPhotoCount');
+            if (countBadge) {
+                countBadge.textContent = `${state.physiqueLogs.length} 張`;
+            }
+
+            const grid = document.getElementById('physiqueGrid');
+            if (state.physiqueLogs.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-2 sm:col-span-3 lg:col-span-4 text-center py-8 px-4 bg-oatmeal/50 rounded-2xl border border-dashed border-sand">
+                        <div class="text-3xl mb-1.5">📸</div>
+                        <p class="text-xs sm:text-sm text-muted">相簿目前是空的。在上方精簡上傳區拍下第 1 週的紀錄吧！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sorted = [...state.physiqueLogs].sort((a, b) => {
+                if (state.physiqueSort === 'date_asc') {
+                    if (a.date !== b.date) return a.date > b.date ? 1 : -1;
+                    return a.createdAt - b.createdAt;
+                }
+                if (state.physiqueSort === 'weight_asc') {
+                    const wa = parseFloat(a.weight);
+                    const wb = parseFloat(b.weight);
+                    const hasA = !isNaN(wa);
+                    const hasB = !isNaN(wb);
+                    if (hasA && hasB) return wa - wb;
+                    if (hasA) return -1;
+                    if (hasB) return 1;
+                    return b.createdAt - a.createdAt;
+                }
+                if (state.physiqueSort === 'weight_desc') {
+                    const wa = parseFloat(a.weight);
+                    const wb = parseFloat(b.weight);
+                    const hasA = !isNaN(wa);
+                    const hasB = !isNaN(wb);
+                    if (hasA && hasB) return wb - wa;
+                    if (hasA) return -1;
+                    if (hasB) return 1;
+                    return b.createdAt - a.createdAt;
+                }
+                // 預設：上傳時間（新 → 舊）
+                if (a.date !== b.date) return b.date > a.date ? 1 : -1;
+                return b.createdAt - a.createdAt;
+            });
+
+            grid.innerHTML = sorted.map(log => `
+                <article class="group bg-oatmeal/50 rounded-2xl border border-sand overflow-hidden flex flex-col hover:border-forest/30 transition shadow-sm">
+                    <div
+                        class="relative aspect-[3/4] bg-white overflow-hidden cursor-zoom-in"
+                        onclick="openPhysiqueLightbox('${escapeHTML(log.id)}')"
+                        title="點擊放大檢視"
+                    >
+                        <img src="${log.imageDataUrl}" alt="${escapeHTML(log.weekLabel)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                        <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-forest/90 text-white text-[10px] font-semibold">
+                            ${escapeHTML(log.weekLabel)}
+                        </span>
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); deletePhysiqueLog('${escapeHTML(log.id)}')"
+                            class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 text-muted hover:text-red-500 flex items-center justify-center shadow-sm transition cursor-pointer text-xs"
+                            title="刪除此體態照"
+                        >
+                            🗑️
+                        </button>
+                    </div>
+                    <div class="p-2.5 flex-1 flex flex-col justify-between gap-1">
+                        <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-muted">
+                            <span>${escapeHTML(log.date)}</span>
+                            ${log.weight ? `<span class="font-bold text-forest bg-forest-soft px-1.5 py-0.5 rounded">${escapeHTML(log.weight)} kg</span>` : ''}
+                        </div>
+                        <p class="text-xs text-ink leading-snug line-clamp-2">
+                            ${log.note ? escapeHTML(log.note) : '<span class="text-muted/60 italic">（無備註）</span>'}
+                        </p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        window.openPhysiqueLightbox = function (id) {
+            const log = state.physiqueLogs.find(l => l.id === id);
+            if (!log) return;
+            document.getElementById('lightboxImg').src = log.imageDataUrl;
+            document.getElementById('lightboxWeek').textContent = log.weekLabel;
+            document.getElementById('lightboxDate').textContent = `紀錄日期：${log.date}`;
+            const wEl = document.getElementById('lightboxWeight');
+            if (log.weight) {
+                wEl.textContent = `${log.weight} kg`;
+                wEl.classList.remove('hidden');
+            } else {
+                wEl.classList.add('hidden');
+            }
+            document.getElementById('lightboxNote').textContent = log.note || '（無備註心得）';
+            document.getElementById('physiqueLightbox').classList.remove('hidden');
+        };
+
+        window.closePhysiqueLightbox = function () {
+            document.getElementById('physiqueLightbox').classList.add('hidden');
+        };
+
+        window.deletePhysiqueLog = function (id) {
+            state.physiqueLogs = state.physiqueLogs.filter(l => l.id !== id);
+            saveToStorage(STORAGE_KEYS.physique, state.physiqueLogs);
+            showToast('已刪除體態紀錄');
+            renderPersonalPage();
+        };
+
+        // --- 7.1.5 體重變化趨勢折線圖 ---
+        function getAllWeightPoints() {
+            const combined = [];
+
+            // 來自體態照的體重紀錄
+            state.physiqueLogs.forEach(log => {
+                const w = parseFloat(log.weight);
+                if (!isNaN(w) && w > 0) {
+                    combined.push({
+                        id: log.id,
+                        source: 'physique',
+                        date: log.date,
+                        weekLabel: log.weekLabel || '體態紀錄',
+                        weight: w,
+                        createdAt: log.createdAt || 0
+                    });
+                }
+            });
+
+            // 來自單獨體重表單的紀錄
+            state.weightLogs.forEach(log => {
+                const w = parseFloat(log.weight);
+                if (!isNaN(w) && w > 0) {
+                    combined.push({
+                        id: log.id,
+                        source: 'weight',
+                        date: log.date,
+                        weekLabel: log.weekLabel || '體重紀錄',
+                        weight: w,
+                        createdAt: log.createdAt || 0
+                    });
+                }
+            });
+
+            // 依日期由舊到新排序
+            combined.sort((a, b) => {
+                if (a.date !== b.date) return a.date > b.date ? 1 : -1;
+                return a.createdAt - b.createdAt;
+            });
+
+            return combined;
+        }
+
+        function setDefaultWeightOnlyDate() {
+            const input = document.getElementById('weightOnlyDateInput');
+            if (input && !input.value) {
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const d = String(now.getDate()).padStart(2, '0');
+                input.value = `${y}-${m}-${d}`;
+            }
+        }
+
+        window.deleteWeightOnlyLog = function (id) {
+            state.weightLogs = state.weightLogs.filter(l => l.id !== id);
+            saveToStorage(STORAGE_KEYS.weights, state.weightLogs);
+            showToast('已刪除體重紀錄');
+            renderWeightChartSection();
+        };
+
+        window.showWeightPointTooltip = function (index) {
+            const points = getAllWeightPoints();
+            const p = points[index];
+            const tooltip = document.getElementById('weightChartTooltip');
+            if (!p || !tooltip) return;
+
+            let diffHtml = '<span class="text-muted">起始第一筆紀錄</span>';
+            if (index > 0) {
+                const diff = p.weight - points[index - 1].weight;
+                if (diff > 0) {
+                    diffHtml = `<span class="font-bold text-almond-dark">▲ +${diff.toFixed(1)} kg</span>（較上一筆）`;
+                } else if (diff < 0) {
+                    diffHtml = `<span class="font-bold text-forest">▼ ${diff.toFixed(1)} kg</span>（較上一筆）`;
+                } else {
+                    diffHtml = '<span class="font-semibold text-muted">持平 0.0 kg</span>（較上一筆）';
+                }
+            }
+
+            tooltip.innerHTML = `
+                <div class="font-bold text-forest mb-0.5">${escapeHTML(p.weekLabel)} · ${escapeHTML(p.date)}</div>
+                <div class="text-sm font-bold text-ink">${p.weight.toFixed(1)} kg</div>
+                <div class="text-[11px] mt-0.5">${diffHtml}</div>
+            `;
+            tooltip.classList.remove('hidden');
+        };
+
+        function renderWeightChartSection() {
+            setDefaultWeightOnlyDate();
+            const points = getAllWeightPoints();
+
+            // 更新 4 項數據指標
+            const statLatest = document.getElementById('weightStatLatest');
+            const statMax = document.getElementById('weightStatMax');
+            const statMin = document.getElementById('weightStatMin');
+            const statDiff = document.getElementById('weightStatDiff');
+
+            if (points.length === 0) {
+                statLatest.textContent = '--';
+                statMax.textContent = '--';
+                statMin.textContent = '--';
+                statDiff.textContent = '--';
+                statDiff.className = 'text-xl sm:text-2xl font-bold text-muted';
+            } else {
+                const weights = points.map(p => p.weight);
+                const latest = weights[weights.length - 1];
+                const first = weights[0];
+                const maxW = Math.max(...weights);
+                const minW = Math.min(...weights);
+                const diff = latest - first;
+
+                statLatest.textContent = `${latest.toFixed(1)} kg`;
+                statMax.textContent = `${maxW.toFixed(1)} kg`;
+                statMin.textContent = `${minW.toFixed(1)} kg`;
+
+                if (points.length < 2) {
+                    statDiff.textContent = '0.0 kg';
+                    statDiff.className = 'text-xl sm:text-2xl font-bold text-muted';
+                } else if (diff > 0) {
+                    statDiff.textContent = `+${diff.toFixed(1)} kg`;
+                    statDiff.className = 'text-xl sm:text-2xl font-bold text-almond-dark';
+                } else if (diff < 0) {
+                    statDiff.textContent = `${diff.toFixed(1)} kg`;
+                    statDiff.className = 'text-xl sm:text-2xl font-bold text-forest';
+                } else {
+                    statDiff.textContent = '0.0 kg';
+                    statDiff.className = 'text-xl sm:text-2xl font-bold text-muted';
+                }
+            }
+
+            // 渲染單獨體重紀錄標籤列表
+            const listEl = document.getElementById('weightOnlyList');
+            if (state.weightLogs.length === 0) {
+                listEl.innerHTML = '';
+            } else {
+                const sortedOnly = [...state.weightLogs].sort((a, b) => (a.date < b.date ? 1 : -1));
+                listEl.innerHTML = sortedOnly.map(item => `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-sand text-xs text-ink shadow-sm">
+                        <span class="font-semibold text-forest">${parseFloat(item.weight).toFixed(1)} kg</span>
+                        <span class="text-muted">${escapeHTML(item.date)}</span>
+                        <button
+                            type="button"
+                            onclick="deleteWeightOnlyLog('${escapeHTML(item.id)}')"
+                            class="text-muted hover:text-red-500 ml-0.5 cursor-pointer"
+                            title="刪除此筆體重"
+                        >✕</button>
+                    </span>
+                `).join('');
+            }
+
+            // 繪製原生響應式 SVG 折線圖
+            const emptyBox = document.getElementById('weightChartEmpty');
+            const emptyText = document.getElementById('weightChartEmptyText');
+            const wrapper = document.getElementById('weightChartWrapper');
+            const svg = document.getElementById('weightChartSvg');
+            const tooltip = document.getElementById('weightChartTooltip');
+
+            tooltip.classList.add('hidden');
+
+            if (points.length < 2) {
+                emptyBox.classList.remove('hidden');
+                wrapper.classList.add('hidden');
+                emptyText.textContent = points.length === 1
+                    ? `目前已記錄 1 筆體重（${points[0].weight.toFixed(1)} kg），再新增 1 筆體重紀錄即可繪製完整變化折線圖！`
+                    : '目前尚無體重紀錄，新增 2 筆以上即可繪製完整變化折線圖！';
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            wrapper.classList.remove('hidden');
+
+            const W = 720;
+            const H = 260;
+            const padL = 48;
+            const padR = 28;
+            const padT = 26;
+            const padB = 42;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+
+            const weights = points.map(p => p.weight);
+            const rawMin = Math.min(...weights);
+            const rawMax = Math.max(...weights);
+            const spread = rawMax - rawMin;
+            const yMin = spread === 0 ? rawMin - 2 : rawMin - Math.max(0.5, spread * 0.25);
+            const yMax = spread === 0 ? rawMax + 2 : rawMax + Math.max(0.5, spread * 0.25);
+            const yRange = yMax - yMin;
+
+            const getX = (i) => padL + (i / (points.length - 1)) * plotW;
+            const getY = (w) => padT + plotH - ((w - yMin) / yRange) * plotH;
+
+            const coords = points.map((p, i) => ({ x: getX(i), y: getY(p.weight), ...p, index: i }));
+            const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+            const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+            // 水平網格線與 Y 軸刻度
+            const yTicks = 4;
+            let gridLines = '';
+            for (let t = 0; t <= yTicks; t++) {
+                const val = yMin + (yRange * t) / yTicks;
+                const yPos = getY(val);
+                gridLines += `
+                    <line x1="${padL}" y1="${yPos.toFixed(1)}" x2="${W - padR}" y2="${yPos.toFixed(1)}" stroke="#EAE3D6" stroke-dasharray="4 4" stroke-width="1" />
+                    <text x="${padL - 8}" y="${(yPos + 4).toFixed(1)}" text-anchor="end" fill="#6E7572" font-size="11">${val.toFixed(1)}</text>
+                `;
+            }
+
+            // X 軸日期標籤（避免過多文字重疊）
+            const labelStep = Math.max(1, Math.ceil(coords.length / 6));
+            const xLabels = coords.map((c, i) => {
+                if (i % labelStep !== 0 && i !== coords.length - 1) return '';
+                const shortDate = c.date ? c.date.slice(5) : c.weekLabel;
+                return `<text x="${c.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#6E7572" font-size="11">${escapeHTML(shortDate)}</text>`;
+            }).join('');
+
+            // 資料點（最新點與最高點強化）
+            const dots = coords.map((c, i) => {
+                const isLatest = i === coords.length - 1;
+                const isMax = c.weight === rawMax;
+                const fill = isLatest || isMax ? '#D98254' : '#2E5A4C';
+                const r = isLatest ? 6.5 : 4.5;
+                return `
+                    <g class="cursor-pointer" onmouseenter="showWeightPointTooltip(${i})" onclick="showWeightPointTooltip(${i})">
+                        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="14" fill="transparent" />
+                        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFFFFF" stroke-width="2.5" />
+                        ${isLatest ? `<text x="${c.x.toFixed(1)}" y="${(c.y - 12).toFixed(1)}" text-anchor="middle" fill="#B86439" font-size="11" font-weight="700">${c.weight.toFixed(1)}kg</text>` : ''}
+                    </g>
+                `;
+            }).join('');
+
+            svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+            svg.innerHTML = `
+                <defs>
+                    <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2E5A4C" stop-opacity="0.26" />
+                        <stop offset="100%" stop-color="#2E5A4C" stop-opacity="0.02" />
+                    </linearGradient>
+                </defs>
+                ${gridLines}
+                <path d="${areaPath}" fill="url(#weightAreaGrad)" />
+                <path d="${linePath}" fill="none" stroke="#2E5A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                ${xLabels}
+                ${dots}
+            `;
+        }
+
+        // --- 7.2 待辦行動小步驟清單 ---
+        function renderSavedStepsSection() {
+            const container = document.getElementById('savedStepsList');
+            const filterBtns = document.querySelectorAll('.step-filter-btn');
+
+            filterBtns.forEach(btn => {
+                const isActive = btn.dataset.filter === state.stepFilter;
+                btn.className = `step-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    isActive ? 'bg-white text-forest shadow-sm' : 'text-muted hover:text-forest'
+                }`;
+            });
+
+            const filtered = state.savedSteps.filter(s => {
+                if (state.stepFilter === 'pending') return !s.done;
+                if (state.stepFilter === 'done') return s.done;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 px-4 bg-oatmeal/50 rounded-2xl border border-dashed border-sand">
+                        <p class="text-sm text-muted">
+                            ${state.savedSteps.length === 0
+                                ? '目前還沒有勾選任何行動小步驟。前往「探索百寶箱」展開卡片勾選吧！'
+                                : '此分類下目前沒有項目。'}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(step => {
+                const meta = getTopicMeta(step.topic);
+                return `
+                    <div class="flex items-start gap-3 p-3.5 rounded-2xl border transition ${
+                        step.done ? 'bg-oatmeal/50 border-sand/60 opacity-75' : 'bg-white border-sand hover:border-forest/30'
+                    }">
+                        <input
+                            type="checkbox"
+                            ${step.done ? 'checked' : ''}
+                            onchange="toggleSavedStepDone('${escapeHTML(step.key)}')"
+                            class="mt-1 w-4 h-4 accent-forest rounded shrink-0 cursor-pointer"
+                        />
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium leading-relaxed ${step.done ? 'line-through text-muted' : 'text-ink'}">
+                                ${escapeHTML(step.text)}
+                            </p>
+                            <div class="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] text-muted">
+                                <span class="px-2 py-0.5 rounded-full font-semibold ${meta.badgeClass}">${meta.label}</span>
+                                <span>${escapeHTML(step.ageLabel || '')}</span>
+                                <span class="truncate max-w-[260px]">來源：${escapeHTML(step.sourceName || '')}</span>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="removeSavedStep('${escapeHTML(step.key)}')"
+                            class="text-muted hover:text-red-500 p-1 rounded-lg transition shrink-0 cursor-pointer"
+                            title="移除此待辦"
+                        >
+                            ✕
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.toggleSavedStepDone = function (key) {
+            const target = state.savedSteps.find(s => s.key === key);
+            if (!target) return;
+            target.done = !target.done;
+            saveToStorage(STORAGE_KEYS.steps, state.savedSteps);
+            updateHeaderAndTabs();
+            renderSavedStepsSection();
+        };
+
+        window.removeSavedStep = function (key) {
+            state.savedSteps = state.savedSteps.filter(s => s.key !== key);
+            saveToStorage(STORAGE_KEYS.steps, state.savedSteps);
+            showToast('已移除行動小步驟');
+            updateHeaderAndTabs();
+            renderSavedStepsSection();
+        };
+
+        // --- 7.3 我的健身與健康筆記 ---
+        function renderNotesSection() {
+            const listEl = document.getElementById('notesList');
+            if (state.notes.length === 0) {
+                listEl.innerHTML = `
+                    <div class="md:col-span-2 text-center py-8 px-4 bg-oatmeal/50 rounded-2xl border border-dashed border-sand">
+                        <p class="text-sm text-muted">尚未建立任何筆記，試著在上方寫下今天的訓練或健康心得吧！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = state.notes.map(note => {
+                const topicMap = {
+                    '健身': 'bg-forest-soft text-forest',
+                    '健康': 'bg-almond-soft text-almond-dark',
+                    '健心': 'bg-indigo-50 text-indigo-700'
+                };
+                const badgeCls = topicMap[note.topic] || 'bg-sand text-ink';
+                return `
+                    <article class="bg-oatmeal/60 rounded-2xl p-4 border border-sand flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badgeCls}">
+                                    ${escapeHTML(note.topic)}
+                                </span>
+                                <span class="text-[11px] text-muted">${escapeHTML(note.date)}</span>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-ink mb-1.5">${escapeHTML(note.title)}</h4>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed whitespace-pre-wrap">${escapeHTML(note.content)}</p>
+                        </div>
+                        <div class="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-sand/60">
+                            <button
+                                type="button"
+                                onclick="editNote('${escapeHTML(note.id)}')"
+                                class="text-xs font-semibold text-forest hover:text-forest-dark px-2.5 py-1 rounded-lg hover:bg-white transition cursor-pointer"
+                            >
+                                編輯
+                            </button>
+                            <button
+                                type="button"
+                                onclick="deleteNote('${escapeHTML(note.id)}')"
+                                class="text-xs font-semibold text-red-500 hover:text-red-600 px-2.5 py-1 rounded-lg hover:bg-white transition cursor-pointer"
+                            >
+                                刪除
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        window.editNote = function (id) {
+            const note = state.notes.find(n => n.id === id);
+            if (!note) return;
+            document.getElementById('editingNoteId').value = note.id;
+            document.getElementById('noteTopicInput').value = note.topic;
+            document.getElementById('noteTitleInput').value = note.title;
+            document.getElementById('noteContentInput').value = note.content;
+            document.getElementById('saveNoteBtn').textContent = '更新筆記';
+            document.getElementById('cancelEditNoteBtn').classList.remove('hidden');
+            document.getElementById('noteTitleInput').focus();
+        };
+
+        window.deleteNote = function (id) {
+            state.notes = state.notes.filter(n => n.id !== id);
+            saveToStorage(STORAGE_KEYS.notes, state.notes);
+            showToast('已刪除筆記');
+            updateHeaderAndTabs();
+            renderNotesSection();
+        };
+
+        // --- 7.4 我的收藏文章 ---
+        function renderFavoritesSection() {
+            const grid = document.getElementById('favoritesGrid');
+            const favItems = RESOURCES.filter(r => state.favorites.includes(r.id));
+
+            if (favItems.length === 0) {
+                grid.innerHTML = `
+                    <div class="md:col-span-2 lg:col-span-3 text-center py-8 px-4 bg-oatmeal/50 rounded-2xl border border-dashed border-sand">
+                        <p class="text-sm text-muted">還沒有收藏任何文章，點擊「探索百寶箱」卡片右上角的 ☆ 即可收藏。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = favItems.map(item => {
+                const meta = getTopicMeta(item.topic);
+                return `
+                    <article class="bg-oatmeal/50 rounded-2xl border border-sand p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${meta.badgeClass}">
+                                    ${meta.emoji} ${meta.label} · ${escapeHTML(item.ageLabel)}
+                                </span>
+                                <button
+                                    type="button"
+                                    onclick="toggleFavorite('${item.id}')"
+                                    class="text-xs font-medium text-muted hover:text-red-500 transition cursor-pointer"
+                                    title="移除收藏"
+                                >
+                                    移除
+                                </button>
+                            </div>
+                            <h4 class="text-sm font-bold text-ink leading-snug mb-1">${escapeHTML(item.title)}</h4>
+                            <p class="text-xs text-muted mb-3">${escapeHTML(item.sourceName)}</p>
+                        </div>
+                        <a
+                            href="${escapeHTML(item.url)}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-white border border-sand hover:border-forest text-forest text-xs font-semibold transition"
+                        >
+                            <span>開啟閱讀 / 觀看</span>
+                            <span>↗</span>
+                        </a>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // 8. 初始化事件監聽器
+        // ============================================================
+        function bindEvents() {
+            // 導覽分頁
+            document.getElementById('exploreTabBtn').addEventListener('click', () => switchView('explore'));
+            document.getElementById('personalTabBtn').addEventListener('click', () => switchView('personal'));
+
+            // 搜尋列
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+                renderCards();
+            });
+            clearSearchBtn.addEventListener('click', () => {
+                state.searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderCards();
+            });
+
+            document.getElementById('resetFiltersBtn').addEventListener('click', window.resetAllFilters);
+
+            // 待辦步驟篩選
+            const stepFilterGroup = document.getElementById('stepFilterGroup');
+            if (stepFilterGroup) {
+                stepFilterGroup.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.step-filter-btn');
+                    if (!btn) return;
+                    state.stepFilter = btn.dataset.filter;
+                    renderSavedStepsSection();
+                });
+            }
+
+            // 筆記表單
+            const noteForm = document.getElementById('noteForm');
+            const cancelEditBtn = document.getElementById('cancelEditNoteBtn');
+            const resetNoteForm = () => {
+                document.getElementById('editingNoteId').value = '';
+                noteForm.reset();
+                document.getElementById('saveNoteBtn').textContent = '新增筆記';
+                cancelEditBtn.classList.add('hidden');
+            };
+            cancelEditBtn.addEventListener('click', resetNoteForm);
+
+            noteForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const editId = document.getElementById('editingNoteId').value;
+                const topic = document.getElementById('noteTopicInput').value;
+                const title = document.getElementById('noteTitleInput').value.trim();
+                const content = document.getElementById('noteContentInput').value.trim();
+                if (!title || !content) return;
+
+                const today = new Date().toISOString().slice(0, 10);
+                if (editId) {
+                    const idx = state.notes.findIndex(n => n.id === editId);
+                    if (idx !== -1) {
+                        state.notes[idx] = { ...state.notes[idx], topic, title, content, date: `${today}（已編輯）` };
+                    }
+                    showToast('已更新筆記內容');
+                } else {
+                    state.notes.unshift({
+                        id: 'note-' + Date.now(),
+                        topic,
+                        title,
+                        content,
+                        date: today
+                    });
+                    showToast('已新增健身與健康筆記');
+                }
+                saveToStorage(STORAGE_KEYS.notes, state.notes);
+                resetNoteForm();
+                updateHeaderAndTabs();
+                renderNotesSection();
+            });
+
+            // 體態照上傳、拖放與壓縮
+            const photoInput = document.getElementById('physiquePhotoInput');
+            const dropZone = document.getElementById('physiqueDropZone');
+            const previewImg = document.getElementById('physiquePreviewImg');
+            const placeholder = document.getElementById('physiqueUploadPlaceholder');
+            const compressHint = document.getElementById('physiqueCompressHint');
+
+            const handleImageFile = async (file) => {
+                if (!file || !file.type.startsWith('image/')) {
+                    showToast('請選擇有效的圖片檔案');
+                    return;
+                }
+                try {
+                    compressHint.textContent = '正在壓縮圖片中...';
+                    state.pendingPhysiqueDataUrl = await compressImageFile(file, 800, 0.7);
+                    previewImg.src = state.pendingPhysiqueDataUrl;
+                    previewImg.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                    compressHint.textContent = '圖片壓縮完成，確認資料後點擊儲存';
+                } catch (err) {
+                    console.error(err);
+                    showToast('圖片處理失敗，請換一張照片試試');
+                    compressHint.textContent = '前端自動壓縮 JPEG（寬度 800px，品質 0.7）';
+                }
+            };
+
+            photoInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) {
+                    handleImageFile(e.target.files[0]);
+                }
+            });
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('border-forest', 'bg-forest-soft/50');
+            });
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('border-forest', 'bg-forest-soft/50');
+            });
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('border-forest', 'bg-forest-soft/50');
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    handleImageFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            document.getElementById('physiqueForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!state.pendingPhysiqueDataUrl) {
+                    showToast('請先選擇或拍攝一張體態照片');
+                    return;
+                }
+                const newLog = {
+                    id: 'phys-' + Date.now(),
+                    createdAt: Date.now(),
+                    weekLabel: document.getElementById('physiqueWeekInput').value.trim() || `第 ${state.physiqueLogs.length + 1} 週`,
+                    date: document.getElementById('physiqueDateInput').value,
+                    weight: document.getElementById('physiqueWeightInput').value.trim(),
+                    note: document.getElementById('physiqueNoteInput').value.trim(),
+                    imageDataUrl: state.pendingPhysiqueDataUrl
+                };
+
+                state.physiqueLogs.push(newLog);
+                const result = saveToStorage(STORAGE_KEYS.physique, state.physiqueLogs);
+                compressHint.textContent = '自動壓縮 JPEG（寬 800px，品質 0.7）';
+                showToast('已成功上傳至收藏相簿！');
+                renderPersonalPage();
+            });
+
+            const sortSelect = document.getElementById('physiqueSortSelect');
+            if (sortSelect) {
+                sortSelect.addEventListener('change', (e) => {
+                    state.physiqueSort = e.target.value;
+                    renderPhysiqueSection();
+                });
+            }
+
+            // 點擊燈箱背景關閉
+            const lightbox = document.getElementById('physiqueLightbox');
+            if (lightbox) {
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) window.closePhysiqueLightbox();
+                });
+            }
+
+            // 單獨新增體重紀錄表單
+            const weightOnlyForm = document.getElementById('weightOnlyForm');
+            if (weightOnlyForm) {
+                weightOnlyForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const date = document.getElementById('weightOnlyDateInput').value;
+                    const weekLabel = document.getElementById('weightOnlyWeekInput').value.trim() || `第 ${getAllWeightPoints().length + 1} 筆`;
+                    const weightVal = document.getElementById('weightOnlyValueInput').value.trim();
+                    const parsed = parseFloat(weightVal);
+                    if (!date || isNaN(parsed) || parsed <= 0) {
+                        showToast('請輸入有效的日期與體重數值');
+                        return;
+                    }
+                    state.weightLogs.push({
+                        id: 'w-' + Date.now(),
+                        createdAt: Date.now(),
+                        date,
+                        weekLabel,
+                        weight: parsed.toFixed(1)
+                    });
+                    saveToStorage(STORAGE_KEYS.weights, state.weightLogs);
+                    document.getElementById('weightOnlyValueInput').value = '';
+                    document.getElementById('weightOnlyWeekInput').value = '';
+                    showToast('已新增體重紀錄並更新趨勢圖！');
+                    renderWeightChartSection();
+                });
+            }
+
+            // 每日運動打卡表單與快速互動
+            const checkinTypeSelect = document.getElementById('checkinTypeSelect');
+            const checkinCustomTypeRow = document.getElementById('checkinCustomTypeRow');
+            const checkinCustomTypeInput = document.getElementById('checkinCustomTypeInput');
+            const checkinDurationInput = document.getElementById('checkinDurationInput');
+            const checkinDateInput = document.getElementById('checkinDateInput');
+            const workoutCheckinForm = document.getElementById('workoutCheckinForm');
+
+            if (checkinTypeSelect && checkinCustomTypeRow && checkinCustomTypeInput) {
+                checkinTypeSelect.addEventListener('change', () => {
+                    const isOther = checkinTypeSelect.value === '其他';
+                    checkinCustomTypeRow.classList.toggle('hidden', !isOther);
+                    checkinCustomTypeInput.required = isOther;
+                    if (isOther) checkinCustomTypeInput.focus();
+                });
+            }
+
+            if (checkinDateInput) {
+                checkinDateInput.addEventListener('change', updateCheckinSubmitLabel);
+            }
+
+            const durationQuickBtns = document.getElementById('durationQuickBtns');
+            if (durationQuickBtns && checkinDurationInput) {
+                durationQuickBtns.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.duration-chip');
+                    if (!btn) return;
+                    checkinDurationInput.value = btn.dataset.min;
+                    syncDurationQuickBtnStyles(btn.dataset.min);
+                });
+                checkinDurationInput.addEventListener('input', () => {
+                    syncDurationQuickBtnStyles(checkinDurationInput.value);
+                });
+            }
+
+            if (workoutCheckinForm) {
+                workoutCheckinForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const rawType = checkinTypeSelect.value;
+                    const type = rawType === '其他'
+                        ? (checkinCustomTypeInput.value.trim() || '自訂運動')
+                        : rawType;
+                    const duration = parseInt(checkinDurationInput.value, 10);
+                    const date = checkinDateInput.value || getLocalDateStr();
+                    const note = document.getElementById('checkinNoteInput').value.trim();
+
+                    if (isNaN(duration) || duration <= 0) {
+                        showToast('請輸入有效的運動時間（分鐘）');
+                        return;
+                    }
+
+                    state.checkins.unshift({
+                        id: 'chk-' + Date.now(),
+                        createdAt: Date.now(),
+                        date,
+                        type,
+                        duration,
+                        note
+                    });
+                    saveToStorage(STORAGE_KEYS.checkins, state.checkins);
+
+                    document.getElementById('checkinNoteInput').value = '';
+                    if (rawType === '其他') {
+                        checkinCustomTypeInput.value = '';
+                    }
+
+                    const { streak } = computeWorkoutStats();
+                    showToast(`打卡成功！目前已連續堅持第 ${streak} 天`);
+                    updateHeaderAndTabs();
+                    renderWorkoutCheckinSection();
+                });
+            }
+        }
+
+        // ============================================================
+        // 9. 啟動應用
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            bindEvents();
+            renderFilters();
+            renderCards();
+            updateHeaderAndTabs();
+        });
+    </script>
+</body>
+</html>
